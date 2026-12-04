@@ -11,7 +11,7 @@ export default function NewMemberPage() {
   return (
     <>
       <PageHeader title="Add a team member" description="You can give them a login on the next screen." />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <NewMember />
       </Suspense>
     </>

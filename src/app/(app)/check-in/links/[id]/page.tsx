@@ -15,9 +15,9 @@ export default function LinkPage({ params }: PageProps<"/check-in/links/[id]">) 
     <>
       <PageHeader
         title="Scan to fill in the form"
-        action={<Link href="/check-in" className="text-sm underline">Back to check-in</Link>}
+        action={<Link href="/check-in" className="text-base underline">Back to check-in</Link>}
       />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <LinkDetail params={params} />
       </Suspense>
     </>
@@ -54,15 +54,15 @@ async function LinkDetail({ params }: { params: PageProps<"/check-in/links/[id]"
     <div className="space-y-6">
       <Card className="flex flex-col items-center gap-4 text-center">
         <div className="w-72 max-w-full" dangerouslySetInnerHTML={{ __html: svg }} />
-        <p className="text-sm text-zinc-600">
+        <p className="text-base text-zinc-600">
           Works once, until{" "}
           {new Date(link.expires_at).toLocaleString("en-IN", { timeZone: member.business.timezone, timeStyle: "short", dateStyle: "medium" })}.
         </p>
         <WaitForSubmit />
       </Card>
       <Card className="space-y-3">
-        <p className="text-sm text-zinc-600">Client can&apos;t scan? Send the link instead:</p>
-        <p className="break-all rounded bg-zinc-100 px-3 py-2 font-mono text-xs">{url}</p>
+        <p className="text-base text-zinc-600">Client can&apos;t scan? Send the link instead:</p>
+        <p className="break-all rounded bg-zinc-100 px-3 py-2 font-mono text-sm">{url}</p>
         <div className="flex flex-wrap gap-3">
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary")}>
             Send on WhatsApp

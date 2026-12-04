@@ -6,13 +6,13 @@ import { Alert, Badge, Card, PageHeader } from "@/components/ui";
 import { StartForm } from "./start-form";
 import { revokeLink } from "./actions";
 
-export const metadata = { title: "Check-in · Studio Manager" };
+export const metadata = { title: "New client · Studio Manager" };
 
 export default function CheckInPage({ searchParams }: PageProps<"/check-in">) {
   return (
     <>
-      <PageHeader title="Check-in" description="Start the consent form for a client, on the studio tablet or by QR code." />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <PageHeader title="New client" description="Start the consent form. The client fills it in themselves." />
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <CheckIn searchParams={searchParams} />
       </Suspense>
     </>
@@ -65,11 +65,11 @@ async function CheckIn({ searchParams }: { searchParams: PageProps<"/check-in">[
 
       <Card>
         {branches.data.length === 0 ? (
-          <p className="text-sm text-zinc-600">
+          <p className="text-base text-zinc-600">
             Add a branch first. <Link href="/settings/branches/new" className="underline">Add branch</Link>
           </p>
         ) : published.length === 0 ? (
-          <p className="text-sm text-zinc-600">
+          <p className="text-base text-zinc-600">
             No consent form yet.{" "}
             {canManageSetup(member.role) ? (
               <Link href="/settings/forms" className="underline">Add the tattoo consent form</Link>
@@ -88,8 +88,8 @@ async function CheckIn({ searchParams }: { searchParams: PageProps<"/check-in">[
 
       {(links.data ?? []).length > 0 && (
         <Card>
-          <h2 className="mb-3 font-semibold">Open links</h2>
-          <ul className="divide-y divide-zinc-100 text-sm">
+          <h2 className="mb-3 text-lg font-semibold">Forms still open</h2>
+          <ul className="divide-y divide-zinc-100 text-base">
             {links.data!.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
@@ -111,11 +111,11 @@ async function CheckIn({ searchParams }: { searchParams: PageProps<"/check-in">[
       )}
 
       <Card>
-        <h2 className="mb-3 font-semibold">Recent forms</h2>
+        <h2 className="mb-3 text-lg font-semibold">Forms filled in recently</h2>
         {(subs.data ?? []).length === 0 ? (
-          <p className="text-sm text-zinc-600">No forms yet.</p>
+          <p className="text-base text-zinc-600">No forms yet.</p>
         ) : (
-          <ul className="divide-y divide-zinc-100 text-sm">
+          <ul className="divide-y divide-zinc-100 text-base">
             {subs.data!.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <Link href={`/clients/${s.client_id}`} className="font-medium underline">{clientName.get(s.client_id) ?? "Client"}</Link>
@@ -127,7 +127,7 @@ async function CheckIn({ searchParams }: { searchParams: PageProps<"/check-in">[
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-zinc-500">Open a client to see their signed form, photos and visit, and to set the artist.</p>
+        <p className="mt-3 text-sm text-zinc-500">Open a client to see their signed form, photos and visit, and to set the artist.</p>
       </Card>
     </div>
   );

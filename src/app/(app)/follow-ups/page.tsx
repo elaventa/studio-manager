@@ -9,16 +9,16 @@ import { fillMessage, firstName, templatesFor, whatsappLink, type MessageLanguag
 import { Alert, Card, PageHeader } from "@/components/ui";
 import { FollowUpCard, OptedOutNotice, DoneList, type FollowUpItem } from "./follow-up-card";
 
-export const metadata = { title: "Follow-ups · Studio Manager" };
+export const metadata = { title: "Messages · Studio Manager" };
 
 export default function FollowUpsPage({ searchParams }: PageProps<"/follow-ups">) {
   return (
     <>
       <PageHeader
-        title="Today's follow-ups"
-        description="Tap WhatsApp, send the message, then mark it sent. Aftercare, review requests and healed-photo reminders appear here on their day."
+        title="Messages to send"
+        description="1. Tap the green WhatsApp button.  2. Press send in WhatsApp.  3. Come back and tap Done."
       />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <FollowUps searchParams={searchParams} />
       </Suspense>
     </>
@@ -148,7 +148,8 @@ async function FollowUps({ searchParams }: { searchParams: PageProps<"/follow-up
             <Link
               key={b.id}
               href={`/follow-ups?branch=${b.id}`}
-              className={`rounded-full border px-3 py-1 text-sm ${b.id === branch.id ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`}
+              aria-current={b.id === branch.id ? "true" : undefined}
+              className={`rounded-full border-2 px-4 py-2 text-base font-medium ${b.id === branch.id ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`}
             >
               {b.name}
             </Link>
@@ -156,7 +157,7 @@ async function FollowUps({ searchParams }: { searchParams: PageProps<"/follow-up
         </nav>
       )}
 
-      <p className="text-sm text-zinc-600">
+      <p className="text-base text-zinc-600">
         {branch.name} · {formatDate(today, tz)} · {items.length === 0 ? "nothing to send" : `${items.length} to send`}
       </p>
 
@@ -164,7 +165,7 @@ async function FollowUps({ searchParams }: { searchParams: PageProps<"/follow-up
 
       {items.length === 0 ? (
         <Card>
-          <p className="text-sm text-zinc-600">
+          <p className="text-base text-zinc-600">
             All done for today. New follow-ups are created when a visit is marked <strong>Completed</strong> on the client&apos;s page.
           </p>
         </Card>

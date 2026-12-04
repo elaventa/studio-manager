@@ -1,40 +1,36 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getMember } from "@/lib/auth";
-
-const NAV = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/check-in", label: "Check-in" },
-  { href: "/clients", label: "Clients" },
-  { href: "/follow-ups", label: "Follow-ups" },
-  { href: "/settings/forms", label: "Forms" },
-  { href: "/settings/branches", label: "Branches" },
-  { href: "/settings/staff", label: "Staff" },
-];
+import { Icon } from "@/components/icons";
+import { BottomNav, BottomNavLinks, TopNav, TopNavLinks } from "./nav";
 
 // The header is static and loads instantly; the business name streams in.
 // Each page checks the membership itself (see src/lib/auth.ts).
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="min-h-screen">
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Suspense fallback={<span className="font-semibold">Studio Manager</span>}>
+      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2.5">
+          <Suspense fallback={<span className="text-lg font-bold">Studio Manager</span>}>
             <BusinessName />
           </Suspense>
-          <nav className="flex gap-4 text-sm">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <form action="/auth/signout" method="post" className="ml-auto">
-            <button className="text-sm text-zinc-600 hover:text-zinc-900">Sign out</button>
-          </form>
+          <Suspense fallback={<TopNavLinks path="" />}>
+            <TopNav />
+          </Suspense>
+          <Link
+            href="/settings"
+            className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-2 text-base font-medium text-zinc-700 hover:bg-zinc-100"
+          >
+            <Icon name="settings" className="h-6 w-6" />
+            <span>Settings</span>
+          </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+      {/* Bottom padding leaves room for the phone navigation bar. */}
+      <main className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:pt-8 lg:pb-10">{children}</main>
+      <Suspense fallback={<BottomNavLinks path="" />}>
+        <BottomNav />
+      </Suspense>
     </div>
   );
 }
@@ -42,9 +38,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 async function BusinessName() {
   const member = await getMember();
   return (
-    <span className="font-semibold">
-      {member.business.name}
-      <span className="ml-2 text-xs font-normal text-zinc-500">{member.display_name}</span>
-    </span>
+    <Link href="/dashboard" className="min-w-0 leading-tight">
+      <span className="block truncate text-lg font-bold">{member.business.name}</span>
+      <span className="block truncate text-base text-zinc-500">{member.display_name}</span>
+    </Link>
   );
 }

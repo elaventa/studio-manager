@@ -12,7 +12,7 @@ export default function EditBranchPage({ params }: PageProps<"/settings/branches
   return (
     <>
       <PageHeader title="Edit branch" />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <EditBranch params={params} />
       </Suspense>
     </>

@@ -15,7 +15,7 @@ export default function ClientsPage({ searchParams }: PageProps<"/clients">) {
         description="Find a client by name or phone number."
         action={<LinkButton href="/clients/new" variant="secondary">Add client</LinkButton>}
       />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <ClientList searchParams={searchParams} />
       </Suspense>
     </>
@@ -78,12 +78,12 @@ async function ClientList({ searchParams }: { searchParams: PageProps<"/clients"
           className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base shadow-sm"
           aria-label="Search clients"
         />
-        <button className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white">Search</button>
+        <button className="rounded-lg bg-zinc-900 px-4 py-2 text-base font-medium text-white">Search</button>
       </form>
 
       {clients.length === 0 ? (
         <Card>
-          <p className="text-sm text-zinc-600">{q ? `No client matches “${q}”.` : "No clients yet. They appear here after their first consent form."}</p>
+          <p className="text-base text-zinc-600">{q ? `No client matches “${q}”.` : "No clients yet. They appear here after their first consent form."}</p>
         </Card>
       ) : (
         <Card className="p-0">
@@ -95,9 +95,9 @@ async function ClientList({ searchParams }: { searchParams: PageProps<"/clients"
                   <Link href={`/clients/${c.id}`} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 hover:bg-zinc-50">
                     <span>
                       <span className="font-medium">{c.full_name}</span>
-                      <span className="ml-2 text-sm text-zinc-500">{c.phone ?? "no phone"}</span>
+                      <span className="ml-2 text-base text-zinc-500">{c.phone ?? "no phone"}</span>
                     </span>
-                    <span className="flex items-center gap-2 text-sm text-zinc-500">
+                    <span className="flex items-center gap-2 text-base text-zinc-500">
                       {lv ? `${lv.count} visit${lv.count > 1 ? "s" : ""}, last ${formatDate(lv.at, tz)}` : "No visits"}
                       {c.whatsapp_opt_in && <Badge tone="green">WhatsApp OK</Badge>}
                     </span>
@@ -108,7 +108,7 @@ async function ClientList({ searchParams }: { searchParams: PageProps<"/clients"
           </ul>
         </Card>
       )}
-      {clients.length === 50 && <p className="text-xs text-zinc-500">Showing the 50 newest. Search to find others.</p>}
+      {clients.length === 50 && <p className="text-sm text-zinc-500">Showing the 50 newest. Search to find others.</p>}
     </div>
   );
 }

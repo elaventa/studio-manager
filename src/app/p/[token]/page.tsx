@@ -55,7 +55,7 @@ async function Pass({
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-sm text-zinc-500">{business.name}</p>
+        <p className="text-base text-zinc-500">{business.name}</p>
         <h1 className="text-2xl font-semibold">Hi {name}</h1>
         <p className="mt-1 text-zinc-600">Your visits, aftercare and photos, in one place.</p>
       </header>
@@ -64,7 +64,7 @@ async function Pass({
         <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-semibold">Aftercare</h2>
-            <nav className="flex gap-1 text-xs" aria-label="Language">
+            <nav className="flex gap-1 text-sm" aria-label="Language">
               {MESSAGE_LANGUAGES.map((l) => (
                 <a
                   key={l.code}
@@ -88,7 +88,7 @@ async function Pass({
                 pass_link: null,
               });
               return (
-                <li key={r.id} className="text-sm leading-relaxed text-zinc-800">
+                <li key={r.id} className="text-base leading-relaxed text-zinc-800">
                   <span className="mb-0.5 block font-medium text-zinc-900">Day {r.offset_days}</span>
                   {text}
                 </li>
@@ -101,11 +101,11 @@ async function Pass({
       <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
         <h2 className="mb-3 text-lg font-semibold">Your visits</h2>
         {visits.length === 0 ? (
-          <p className="text-sm text-zinc-600">No visits yet.</p>
+          <p className="text-base text-zinc-600">No visits yet.</p>
         ) : (
           <ul className="divide-y divide-zinc-100">
             {visits.map((v) => (
-              <li key={v.id} className="py-2 text-sm">
+              <li key={v.id} className="py-2 text-base">
                 <p className="font-medium">
                   {formatDate(v.visit_at, tz)} · {branchName.get(v.branch_id) ?? business.name}
                 </p>
@@ -134,7 +134,7 @@ async function Pass({
         </section>
       )}
 
-      <footer className="space-y-1 text-xs text-zinc-500">
+      <footer className="space-y-1 text-sm text-zinc-500">
         <p>This is your private link. Please don&apos;t share it. It works until {formatDate(pass.expiresAt.toISOString(), tz)}.</p>
         <p>
           To see, correct or delete your data, or to stop WhatsApp messages, contact {business.name}

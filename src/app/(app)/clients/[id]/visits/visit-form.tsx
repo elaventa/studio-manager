@@ -56,9 +56,9 @@ export function VisitForm({
           <Field label="Session date and time" name="visit_at" type="datetime-local" required defaultValue={defaults.visit_at} errors={e.visit_at} />
           <Field label="Description" name="description" className="sm:col-span-2" placeholder="Fine-line rose, left forearm" defaultValue={defaults.description} errors={e.description} />
           <Field label="Amount (₹)" name="amount" type="number" inputMode="decimal" min={0} step="1" defaultValue={defaults.amount} errors={e.amount} />
-          <Select label="Status" name="status" options={VISIT_STATUSES} defaultValue={defaults.status} errors={e.status} help="Completed starts the aftercare and review follow-ups." />
+          <Select label="Status" name="status" options={VISIT_STATUSES} defaultValue={defaults.status} errors={e.status} help="Choose Completed when the work is finished. That schedules the aftercare messages." />
           <div className="sm:col-span-2">
-            <label htmlFor="notes" className="mb-1 block text-sm font-medium text-zinc-800">Notes</label>
+            <label htmlFor="notes" className="mb-1 block text-base font-medium text-zinc-800">Notes</label>
             <textarea id="notes" name="notes" rows={3} defaultValue={defaults.notes} className="w-full rounded-lg border border-zinc-300 px-3 py-2" />
           </div>
         </div>

@@ -11,7 +11,7 @@ export const metadata = { title: "Erase client data · Studio Manager" };
 
 export default function ErasePage({ params }: PageProps<"/clients/[id]/erase">) {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
       <Erase params={params} />
     </Suspense>
   );
@@ -28,7 +28,7 @@ async function Erase({ params }: { params: PageProps<"/clients/[id]/erase">["par
     <>
       <PageHeader
         title={`Erase ${client.full_name}'s data`}
-        action={<Link href={`/clients/${id}`} className="text-sm underline">Cancel</Link>}
+        action={<Link href={`/clients/${id}`} className="text-base underline">Cancel</Link>}
       />
       <div className="space-y-6">
         <Alert>

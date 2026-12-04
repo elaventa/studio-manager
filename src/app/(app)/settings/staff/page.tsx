@@ -14,7 +14,7 @@ export default function StaffPage({ searchParams }: PageProps<"/settings/staff">
         description="Everyone who works at your studios. Only people who use the app need a login."
         action={<LinkButton href="/settings/staff/new">Add person</LinkButton>}
       />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <StaffList searchParams={searchParams} />
       </Suspense>
     </>
@@ -40,7 +40,7 @@ async function StaffList({ searchParams }: { searchParams: PageProps<"/settings/
         <Card key={m.id} className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-medium">
-              {m.display_name} {m.id === me.id && <span className="text-sm text-zinc-500">(you)</span>}
+              {m.display_name} {m.id === me.id && <span className="text-base text-zinc-500">(you)</span>}
             </p>
             <div className="mt-1 flex flex-wrap gap-2">
               <Badge>{m.role}</Badge>
@@ -48,13 +48,13 @@ async function StaffList({ searchParams }: { searchParams: PageProps<"/settings/
               {m.user_id ? <Badge>Can sign in</Badge> : <Badge tone="amber">No login</Badge>}
               {!m.active && <Badge tone="amber">Inactive</Badge>}
             </div>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-base text-zinc-500">
               {m.default_branch_id ? branchName.get(m.default_branch_id) : "Any branch"}
               {m.phone && ` · ${m.phone}`}
             </p>
           </div>
           {canEdit(m.role) && (
-            <Link href={`/settings/staff/${m.id}`} className="text-sm underline">
+            <Link href={`/settings/staff/${m.id}`} className="text-base underline">
               Edit
             </Link>
           )}

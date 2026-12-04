@@ -10,5 +10,5 @@ export function WaitForSubmit() {
     const timer = setInterval(() => router.refresh(), 5000);
     return () => clearInterval(timer);
   }, [router]);
-  return <p className="text-sm text-zinc-500">Waiting for the client… this page updates by itself.</p>;
+  return <p className="text-base text-zinc-500">Waiting for the client… this page updates by itself.</p>;
 }

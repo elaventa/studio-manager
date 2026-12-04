@@ -121,7 +121,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
   return (
     <div ref={topRef} className="scroll-mt-4">
       <header className="mb-6">
-        <p className="text-sm text-zinc-500">
+        <p className="text-base text-zinc-500">
           {business.business_name} · {branchName}
         </p>
         <h1 className="text-2xl font-semibold text-zinc-900">{title}</h1>
@@ -132,7 +132,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
                 key={l}
                 type="button"
                 onClick={() => setLang(l)}
-                className={`rounded-full border px-3 py-1 text-sm ${lang === l ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`}
+                className={`rounded-full border px-3 py-1 text-base ${lang === l ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`}
               >
                 {LANGUAGE_NAMES[l] ?? l}
               </button>
@@ -145,7 +145,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
         <section className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold">How we use your information</h2>
           <p className="whitespace-pre-line leading-relaxed text-zinc-800">{noticeText(schema, lang, business)}</p>
-          <p className="text-sm text-zinc-500">
+          <p className="text-base text-zinc-500">
             We keep it for: {schema.notice.retention}. Privacy notice version {schema.notice.version}.
           </p>
           <button
@@ -154,7 +154,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
               setStep({ kind: "section", index: 0 });
               scrollTop();
             }}
-            className="w-full rounded-lg bg-zinc-900 px-4 py-3 text-base font-medium text-white sm:w-auto"
+            className="min-h-14 w-full rounded-xl bg-zinc-900 px-6 text-lg font-bold text-white sm:w-auto"
           >
             I have read this. Start the form
           </button>
@@ -163,14 +163,14 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
 
       {step.kind === "section" && sections[step.index] && (
         <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-          <p className="mb-1 text-sm text-zinc-500">
+          <p className="mb-1 text-base text-zinc-500">
             Step {step.index + 1} of {sections.length}
           </p>
           <div className="mb-1 h-1.5 overflow-hidden rounded-full bg-zinc-100">
             <div className="h-full bg-zinc-900 transition-all" style={{ width: `${((step.index + 1) / sections.length) * 100}%` }} />
           </div>
           {sections[step.index].section.title && (
-            <h2 className="mt-4 text-xl font-semibold">{t(sections[step.index].section.title, lang)}</h2>
+            <h2 className="mt-4 text-2xl font-bold">{t(sections[step.index].section.title, lang)}</h2>
           )}
           {sections[step.index].section.description && (
             <p className="mt-1 text-zinc-600">{t(sections[step.index].section.description, lang)}</p>
@@ -191,7 +191,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
           </div>
 
           {submitError && (
-            <p role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            <p role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-base text-red-800">
               {submitError}
             </p>
           )}
@@ -205,18 +205,18 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
                   setStep(step.index > 0 ? { kind: "section", index: step.index - 1 } : { kind: "notice" });
                   scrollTop();
                 }}
-                className="rounded-lg border border-zinc-300 px-5 py-3 text-base"
+                className="min-h-14 rounded-xl border-2 border-zinc-300 px-5 text-lg font-medium"
               >
-                Back
+                ← Back
               </button>
             )}
             <button
               type="button"
               onClick={next}
               disabled={submitting}
-              className="flex-1 rounded-lg bg-zinc-900 px-5 py-3 text-base font-medium text-white disabled:opacity-60 sm:flex-none"
+              className="min-h-14 flex-1 rounded-xl bg-zinc-900 px-8 text-lg font-bold text-white disabled:opacity-60 sm:flex-none"
             >
-              {step.index < sections.length - 1 ? "Next" : submitting ? "Sending…" : mode === "preview" ? "Finish preview" : "Submit"}
+              {step.index < sections.length - 1 ? "Next →" : submitting ? "Sending…" : mode === "preview" ? "Finish preview" : "Submit form ✓"}
             </button>
           </div>
         </section>
@@ -256,7 +256,7 @@ function Done({ mode, onRestart }: { mode: IntakeFormProps["mode"]; onRestart: (
           <button type="button" onClick={onRestart} className="mt-6 rounded-lg bg-zinc-900 px-5 py-3 text-base font-medium text-white">
             Start the next client
           </button>
-          <p className="mt-3 text-sm text-green-800">Clears by itself in {Math.max(left, 0)} seconds.</p>
+          <p className="mt-3 text-base text-green-800">Clears by itself in {Math.max(left, 0)} seconds.</p>
         </>
       )}
       {mode === "preview" && (

@@ -10,7 +10,7 @@ export default function NewBranchPage({ searchParams }: PageProps<"/settings/bra
   return (
     <>
       <PageHeader title="Add a branch" />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <NewBranch searchParams={searchParams} />
       </Suspense>
     </>

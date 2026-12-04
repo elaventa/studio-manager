@@ -13,7 +13,7 @@ export const metadata = { title: "Form · Studio Manager" };
 
 export default function FormPage({ params, searchParams }: PageProps<"/settings/forms/[id]">) {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
       <FormDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -53,7 +53,7 @@ async function FormDetail({
         title={tpl.name}
         description={current ? `Version ${current.version} is what clients see now.` : "Not published yet."}
         action={
-          <Link href="/settings/forms" className="text-sm underline">
+          <Link href="/settings/forms" className="text-base underline">
             All forms
           </Link>
         }
@@ -84,7 +84,7 @@ async function FormDetail({
 
         <Card>
           <h2 className="mb-2 font-semibold">Versions</h2>
-          <ul className="space-y-1 text-sm">
+          <ul className="space-y-1 text-base">
             {versions.map((v) => (
               <li key={v.id} className="flex items-center gap-2">
                 <span>Version {v.version}</span>

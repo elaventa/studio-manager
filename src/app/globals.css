@@ -4,6 +4,25 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Easier to read for older eyes: the light greys used for secondary text
+   are one step darker than Tailwind's defaults. */
+@theme {
+  --color-zinc-400: oklch(55.2% 0.016 285.938);
+  --color-zinc-500: oklch(44.2% 0.017 285.786);
+}
+
+/* Slightly larger base size (17px): every rem-based size grows with it. */
+html {
+  font-size: 106.25%;
+}
+
 body {
   font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+/* A clear focus ring for keyboard and switch users. */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
 }

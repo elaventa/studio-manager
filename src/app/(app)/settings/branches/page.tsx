@@ -16,7 +16,7 @@ export default function BranchesPage({ searchParams }: PageProps<"/settings/bran
         description="Each studio, with its hours and its own Google review link."
         action={<LinkButton href="/settings/branches/new">Add branch</LinkButton>}
       />
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
         <BranchList searchParams={searchParams} />
       </Suspense>
     </>
@@ -40,7 +40,7 @@ async function BranchList({ searchParams }: { searchParams: PageProps<"/settings
       {saved && <Alert kind="success">Branch saved.</Alert>}
       {branches.length === 0 && (
         <Card>
-          <p className="text-sm text-zinc-600">No branches yet. Add your first one.</p>
+          <p className="text-base text-zinc-600">No branches yet. Add your first one.</p>
         </Card>
       )}
       {branches.map((b) => (
@@ -49,15 +49,15 @@ async function BranchList({ searchParams }: { searchParams: PageProps<"/settings
             <p className="font-medium">
               {b.name} {!b.active && <Badge tone="amber">Closed</Badge>}
             </p>
-            <p className="text-sm text-zinc-600">{b.address ?? "No address"}</p>
-            <p className="text-sm text-zinc-500">
+            <p className="text-base text-zinc-600">{b.address ?? "No address"}</p>
+            <p className="text-base text-zinc-500">
               {summarizeHours(b.opening_hours as OpeningHours)}
               {" · "}
               {b.google_review_url ? "Review link set" : "No review link"}
             </p>
           </div>
           {canEdit && (
-            <Link href={`/settings/branches/${b.id}`} className="text-sm underline">
+            <Link href={`/settings/branches/${b.id}`} className="text-base underline">
               Edit
             </Link>
           )}

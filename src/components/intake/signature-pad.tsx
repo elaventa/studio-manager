@@ -126,25 +126,25 @@ export function SignaturePad({
           aria-label="Signature area. Sign with your finger."
         />
         {!hasInk && !saved && (
-          <span className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-sm text-zinc-400">
+          <span className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-base text-zinc-400">
             Sign here with your finger
           </span>
         )}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {!saved && (
-          <button type="button" onClick={save} disabled={!hasInk || busy} className="rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50">
+          <button type="button" onClick={save} disabled={!hasInk || busy} className="rounded-lg bg-zinc-900 px-4 py-2.5 text-base font-medium text-white disabled:opacity-50">
             {busy ? "Saving…" : "Use this signature"}
           </button>
         )}
         {(hasInk || saved) && (
-          <button type="button" onClick={clear} disabled={busy} className="rounded-lg border border-zinc-300 px-4 py-2.5 text-sm">
+          <button type="button" onClick={clear} disabled={busy} className="rounded-lg border border-zinc-300 px-4 py-2.5 text-base">
             Sign again
           </button>
         )}
-        {saved && <span className="text-sm font-medium text-green-700">Signature saved ✓</span>}
+        {saved && <span className="text-base font-medium text-green-700">Signature saved ✓</span>}
       </div>
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-base text-red-600">{error}</p>}
     </div>
   );
 }

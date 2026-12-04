@@ -7,7 +7,7 @@ import { SignaturePad } from "@/components/intake/signature-pad";
 import type { Uploader } from "@/components/intake/uploads";
 
 const input =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-3 text-base text-zinc-900 " +
+  "w-full min-h-14 rounded-xl border-2 border-zinc-300 bg-white px-4 py-3 text-lg text-zinc-900 " +
   "focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900";
 
 type Props = {
@@ -26,23 +26,23 @@ export function FieldInput(props: Props) {
   const { field, error, lang } = props;
 
   if (field.type === "paragraph") {
-    return <p className="rounded-lg bg-zinc-100 px-4 py-3 text-sm text-zinc-700">{t(field.text, lang)}</p>;
+    return <p className="rounded-lg bg-zinc-100 px-4 py-3 text-base text-zinc-700">{t(field.text, lang)}</p>;
   }
 
   const label = field.type === "consent" ? null : t(field.label, lang);
   return (
     <div id={`field-${field.id}`} className="scroll-mt-24">
       {label && (
-        <p id={`label-${field.id}`} className="mb-2 font-medium text-zinc-900">
+        <p id={`label-${field.id}`} className="mb-2 text-lg font-semibold text-zinc-900">
           {label}
-          {field.required ? <span className="text-red-600"> *</span> : <span className="text-sm font-normal text-zinc-500"> (optional)</span>}
+          {field.required ? <span className="text-red-600"> *</span> : <span className="text-base font-normal text-zinc-500"> (optional)</span>}
         </p>
       )}
-      {field.help && <p className="-mt-1 mb-2 text-sm text-zinc-500">{t(field.help, lang)}</p>}
+      {field.help && <p className="-mt-1 mb-2 text-base text-zinc-500">{t(field.help, lang)}</p>}
       <div role="group" aria-labelledby={label ? `label-${field.id}` : undefined}>
         <Control {...props} />
       </div>
-      {error && <p className="mt-1.5 text-sm font-medium text-red-600">{error}</p>}
+      {error && <p className="mt-1.5 text-base font-medium text-red-600">{error}</p>}
     </div>
   );
 }
@@ -139,7 +139,7 @@ function Control({ field, value, onChange, lang, today, upload, staff }: Props) 
           <input type="checkbox" className="mt-0.5 h-6 w-6 shrink-0" checked={accepted} onChange={(e) => onChange({ accepted: e.target.checked })} />
           <span className="text-zinc-900">
             {t(field.statement, lang)}
-            {field.required ? <span className="text-red-600"> *</span> : <span className="text-sm text-zinc-500"> (optional)</span>}
+            {field.required ? <span className="text-red-600"> *</span> : <span className="text-base text-zinc-500"> (optional)</span>}
           </span>
         </label>
       );
@@ -183,11 +183,11 @@ function Control({ field, value, onChange, lang, today, upload, staff }: Props) 
             ))}
           </div>
           {v.doc_type === "aadhaar_masked" && (
-            <p className="text-sm text-amber-800">Please show the masked Aadhaar, where only the last 4 digits are visible.</p>
+            <p className="text-base text-amber-800">Please show the masked Aadhaar, where only the last 4 digits are visible.</p>
           )}
           {field.capture_number !== "none" && (
             <div>
-              <p className="mb-1 text-sm text-zinc-700">
+              <p className="mb-1 text-base text-zinc-700">
                 {field.capture_number === "last4" ? "Last 4 characters of the ID number" : "ID number"}
               </p>
               <input
@@ -308,10 +308,11 @@ function Chip({ on, onClick, children, wide }: { on: boolean; onClick: () => voi
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`rounded-lg border px-4 py-2.5 text-base ${wide ? "min-w-24" : ""} ${
+      className={`min-h-12 rounded-xl border-2 px-5 py-2 text-lg ${wide ? "min-w-28" : ""} ${
         on ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50"
       }`}
     >
+      {on && <span aria-hidden>✓ </span>}
       {children}
     </button>
   );

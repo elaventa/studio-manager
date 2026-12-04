@@ -12,7 +12,7 @@ export const metadata = { title: "Signed form · Studio Manager" };
 
 export default function SubmissionPage({ params }: PageProps<"/clients/[id]/forms/[submissionId]">) {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
       <Submission params={params} />
     </Suspense>
   );
@@ -45,13 +45,13 @@ async function Submission({ params }: { params: PageProps<"/clients/[id]/forms/[
       <PageHeader
         title={`${client?.full_name ?? "Client"}: signed form`}
         description={`Version ${version.version}, signed ${formatDateTime(sub.submitted_at, tz)} on ${sub.submitted_via === "qr" ? "their phone (QR)" : sub.submitted_via === "kiosk" ? "the studio tablet" : "a staff login"}.`}
-        action={<Link href={`/clients/${id}`} className="text-sm underline">Back to client</Link>}
+        action={<Link href={`/clients/${id}`} className="text-base underline">Back to client</Link>}
       />
       <div className="space-y-6">
         {flags.length > 0 && (
           <div role="alert" className="rounded-xl border-2 border-red-300 bg-red-50 p-4">
             <p className="font-semibold text-red-900">Check before starting</p>
-            <ul className="mt-1 list-disc pl-5 text-sm text-red-900">
+            <ul className="mt-1 list-disc pl-5 text-base text-red-900">
               {flags.map((f) => (
                 <li key={f.field.id}>
                   {fieldTitle(f.field)}: <strong>{f.kind === "text" ? f.text : ""}</strong>
@@ -64,7 +64,7 @@ async function Submission({ params }: { params: PageProps<"/clients/[id]/forms/[
         {sections.map((s) => (
           <Card key={s.title}>
             <h2 className="mb-3 font-semibold">{s.title}</h2>
-            <dl className="space-y-3 text-sm">
+            <dl className="space-y-3 text-base">
               {s.items.map((i) => (
                 <div key={i.field.id}>
                   <dt className="text-zinc-500">{fieldTitle(i.field)}</dt>
@@ -94,7 +94,7 @@ async function Submission({ params }: { params: PageProps<"/clients/[id]/forms/[
 
         <Card>
           <h2 className="mb-2 font-semibold">Consent record</h2>
-          <dl className="grid gap-2 text-sm sm:grid-cols-2">
+          <dl className="grid gap-2 text-base sm:grid-cols-2">
             <div><dt className="text-zinc-500">Privacy notice version</dt><dd>{consent.notice_version ?? "—"}</dd></div>
             <div><dt className="text-zinc-500">Language</dt><dd>{consent.language ?? "en"}</dd></div>
             <div><dt className="text-zinc-500">Agreed at</dt><dd>{consent.agreed_at ? formatDateTime(consent.agreed_at, tz) : "—"}</dd></div>

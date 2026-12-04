@@ -26,7 +26,7 @@ export function ClientForm({
           <Field label="Date of birth" name="date_of_birth" type="date" defaultValue={client?.date_of_birth ?? ""} errors={e.date_of_birth} />
           <Field label="Gender" name="gender" defaultValue={client?.gender ?? ""} errors={e.gender} />
           <div className="sm:col-span-2">
-            <label htmlFor="notes" className="mb-1 block text-sm font-medium text-zinc-800">Notes</label>
+            <label htmlFor="notes" className="mb-1 block text-base font-medium text-zinc-800">Notes</label>
             <textarea id="notes" name="notes" rows={3} defaultValue={client?.notes ?? ""} className="w-full rounded-lg border border-zinc-300 px-3 py-2" />
           </div>
         </div>

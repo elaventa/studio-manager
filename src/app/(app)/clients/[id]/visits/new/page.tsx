@@ -13,7 +13,7 @@ export const metadata = { title: "Add visit · Studio Manager" };
 
 export default function NewVisitPage({ params }: PageProps<"/clients/[id]/visits/new">) {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
       <NewVisit params={params} />
     </Suspense>
   );
@@ -32,7 +32,7 @@ async function NewVisit({ params }: { params: PageProps<"/clients/[id]/visits/ne
       <PageHeader
         title={`New visit: ${client.full_name}`}
         description="For a returning client who doesn't need a new consent form. For a new tattoo, use Check-in so they sign one."
-        action={<Link href={`/clients/${id}`} className="text-sm underline">Back to client</Link>}
+        action={<Link href={`/clients/${id}`} className="text-base underline">Back to client</Link>}
       />
       <VisitForm
         action={saveVisit.bind(null, id, null)}

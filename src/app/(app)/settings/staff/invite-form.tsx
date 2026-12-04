@@ -10,7 +10,7 @@ export function InviteForm({ action }: { action: (prev: FormState, formData: For
   return (
     <Card>
       <h2 className="mb-1 font-semibold">Give them a login</h2>
-      <p className="mb-4 text-sm text-zinc-600">
+      <p className="mb-4 text-base text-zinc-600">
         Only for people who use the app themselves. Artists who never sign in don&apos;t need one.
       </p>
       {state.message ? (

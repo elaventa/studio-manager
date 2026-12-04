@@ -16,7 +16,7 @@ const STATUS_TONE = { checked_in: "amber", in_progress: "amber", completed: "gre
 
 export default function ClientPage({ params, searchParams }: PageProps<"/clients/[id]">) {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
       <Profile params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -93,11 +93,11 @@ async function Profile({
         {sp.saved && <Alert kind="success">Client saved.</Alert>}
         {sp.visit === "saved" && <Alert kind="success">Visit saved.</Alert>}
         {sp.visit === "completed" && (
-          <Alert kind="success">Visit completed. Its aftercare and review follow-ups are scheduled.</Alert>
+          <Alert kind="success">Visit finished. Its aftercare and review messages will appear under Messages on the right days.</Alert>
         )}
 
         <Card>
-          <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+          <dl className="grid gap-x-6 gap-y-3 text-base sm:grid-cols-3">
             <Item label="Date of birth" value={client.date_of_birth ? formatDate(client.date_of_birth, tz) : "—"} />
             <Item label="Gender" value={client.gender ?? "—"} />
             <Item label="First seen" value={`${formatDate(client.created_at, tz)}${client.first_branch_id ? ` at ${branchName.get(client.first_branch_id) ?? ""}` : ""}`} />
@@ -109,13 +109,13 @@ async function Profile({
               <Item key={k} label={k.replace(/_/g, " ")} value={String(v)} />
             ))}
           </dl>
-          {client.notes && <p className="mt-4 whitespace-pre-line border-t border-zinc-100 pt-3 text-sm text-zinc-700">{client.notes}</p>}
+          {client.notes && <p className="mt-4 whitespace-pre-line border-t border-zinc-100 pt-3 text-base text-zinc-700">{client.notes}</p>}
         </Card>
 
         <Card className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-semibold">Client Pass</h2>
-            <p className="text-sm text-zinc-600">
+            <p className="text-base text-zinc-600">
               A private link to their visits, aftercare and photos. It goes out with each aftercare message; you can also send it now.
             </p>
           </div>
@@ -124,24 +124,24 @@ async function Profile({
               href={whatsappLink(client.phone, `Hi ${firstName(client.full_name)}, here is your private ${member.business.name} pass with your visits, aftercare and photos: ${passUrl(client.id)}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+              className="rounded-lg bg-green-600 px-4 py-2 text-base font-medium text-white hover:bg-green-700"
             >
               Send Pass on WhatsApp
             </a>
           ) : (
-            <span className="text-sm text-zinc-500">Add a phone number to send it.</span>
+            <span className="text-base text-zinc-500">Add a phone number to send it.</span>
           )}
         </Card>
 
         <Card>
           <h2 className="mb-3 font-semibold">Visits</h2>
           {visits.data.length === 0 ? (
-            <p className="text-sm text-zinc-600">No visits yet.</p>
+            <p className="text-base text-zinc-600">No visits yet.</p>
           ) : (
             <ul className="divide-y divide-zinc-100">
               {visits.data.map((v) => (
                 <li key={v.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
-                  <div className="text-sm">
+                  <div className="text-base">
                     <p className="font-medium">
                       {formatDateTime(v.visit_at, tz)} · {branchName.get(v.branch_id) ?? "Branch"}{" "}
                       <Badge tone={STATUS_TONE[v.status]}>{VISIT_STATUSES.find((s) => s.value === v.status)?.label}</Badge>
@@ -153,7 +153,7 @@ async function Profile({
                     </p>
                     {v.description && <p className="text-zinc-600">{v.description}</p>}
                   </div>
-                  <div className="flex gap-4 text-sm">
+                  <div className="flex gap-4 text-base">
                     {formByVisit.get(v.id) && (
                       <Link href={`/clients/${id}/forms/${formByVisit.get(v.id)}`} className="underline">Consent form</Link>
                     )}
@@ -167,11 +167,11 @@ async function Profile({
 
         <Card>
           <h2 className="mb-1 font-semibold">Signed forms</h2>
-          <p className="mb-3 text-xs text-zinc-500">Opening a form is recorded in the access log.</p>
+          <p className="mb-3 text-sm text-zinc-500">Opening a form is recorded in the access log.</p>
           {subs.data.length === 0 ? (
-            <p className="text-sm text-zinc-600">No forms yet.</p>
+            <p className="text-base text-zinc-600">No forms yet.</p>
           ) : (
-            <ul className="divide-y divide-zinc-100 text-sm">
+            <ul className="divide-y divide-zinc-100 text-base">
               {subs.data.map((s) => (
                 <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <span>
@@ -188,14 +188,14 @@ async function Profile({
         <Card>
           <h2 className="mb-3 font-semibold">Photos</h2>
           {(files.data ?? []).length === 0 ? (
-            <p className="text-sm text-zinc-600">No photos yet. Photos of the area come from the consent form.</p>
+            <p className="text-base text-zinc-600">No photos yet. Photos of the area come from the consent form.</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {files.data!.map((f) => (
                 <a key={f.id} href={`/api/files/${f.id}`} target="_blank" rel="noreferrer" className="block">
                   {/* eslint-disable-next-line @next/next/no-img-element -- private, signed, short-lived URL */}
                   <img src={`/api/files/${f.id}`} alt={f.kind.replace(/_/g, " ")} loading="lazy" className="h-28 w-28 rounded-lg border border-zinc-200 object-cover" />
-                  <span className="mt-1 block text-xs text-zinc-500">
+                  <span className="mt-1 block text-sm text-zinc-500">
                     {f.kind.replace(/_photo$/, "").replace(/_/g, " ")} · {formatDate(f.created_at, tz)}
                   </span>
                 </a>
@@ -209,11 +209,11 @@ async function Profile({
         {canManageSetup(member.role) && (
           <Card>
             <h2 className="mb-1 font-semibold">Delete this client&apos;s data</h2>
-            <p className="mb-3 text-sm text-zinc-600">
+            <p className="mb-3 text-base text-zinc-600">
               If the client asks you to delete their data (their right under the DPDP Act), this removes their details,
               signed forms, photos and follow-ups. Visit counts and totals stay, without their name.
             </p>
-            <Link href={`/clients/${id}/erase`} className="text-sm font-medium text-red-700 underline">Erase client data…</Link>
+            <Link href={`/clients/${id}/erase`} className="text-base font-medium text-red-700 underline">Erase client data…</Link>
           </Card>
         )}
       </div>
@@ -236,8 +236,8 @@ async function AccessLog({ clientId, entityIds, tz }: { clientId: string; entity
   return (
     <Card>
       <h2 className="mb-1 font-semibold">Who looked at this record</h2>
-      <p className="mb-3 text-xs text-zinc-500">Only owners see this. The newest 25 entries.</p>
-      <ul className="space-y-1 text-sm" data-client={clientId}>
+      <p className="mb-3 text-sm text-zinc-500">Only owners see this. The newest 25 entries.</p>
+      <ul className="space-y-1 text-base" data-client={clientId}>
         {(log ?? []).map((l) => (
           <li key={l.id} className="text-zinc-700">
             {formatDateTime(l.at, tz)} · {l.actor_member_id ? name.get(l.actor_member_id) ?? "Team member" : "Client (form)"} · {l.action}{" "}

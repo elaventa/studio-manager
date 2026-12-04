@@ -56,14 +56,14 @@ export function FormEditor({
       <Card>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold">Preview</h2>
-          <span className="text-sm text-zinc-500">This is what clients see. Nothing you enter here is saved.</span>
+          <span className="text-base text-zinc-500">This is what clients see. Nothing you enter here is saved.</span>
         </div>
         {preview ? (
           <div className="rounded-lg bg-zinc-50 p-4">
             <IntakeForm key={previewKey} schema={preview} business={business} branchName="Preview" mode="preview" today={today} />
           </div>
         ) : (
-          <p className="text-sm text-zinc-600">Fix the problems below to see a preview.</p>
+          <p className="text-base text-zinc-600">Fix the problems below to see a preview.</p>
         )}
       </Card>
 
@@ -78,7 +78,7 @@ export function FormEditor({
         </div>
         {editing && (
           <form action={formAction} className="mt-4 space-y-4">
-            <p className="text-sm text-zinc-600">
+            <p className="text-base text-zinc-600">
               Edit the JSON below, tap <strong>Check and preview</strong>, then publish. Keep each question&apos;s
               <code className="mx-1 rounded bg-zinc-100 px-1">id</code>the same when you only change its wording, and
               never reuse an old id for a different question. If you change the privacy notice text, also change its
@@ -96,7 +96,7 @@ export function FormEditor({
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               rows={24}
-              className="w-full rounded-lg border border-zinc-300 p-3 font-mono text-xs"
+              className="w-full rounded-lg border border-zinc-300 p-3 font-mono text-base"
               aria-label="Form JSON"
             />
             {problems.length > 0 && (

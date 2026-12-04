@@ -1,11 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Alert, Select } from "@/components/ui";
-import { SubmitButton } from "@/components/submit-button";
+import { Icon, type IconName } from "@/components/icons";
 import type { FormState } from "@/lib/validation";
 import { startIntake } from "./actions";
 
+// Two big choices. Branch and form are only asked when there is more than
+// one, so a one-studio shop sees just the two buttons.
 export function StartForm({
   branches,
   templates,
@@ -16,28 +19,56 @@ export function StartForm({
   defaultBranchId?: string;
 }) {
   const [state, action] = useActionState<FormState, FormData>(startIntake, {});
+  const branchDefault = branches.some((b) => b.value === defaultBranchId) ? defaultBranchId : branches[0]?.value;
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="space-y-5">
       {state.error && <Alert>{state.error}</Alert>}
+      {(branches.length > 1 || templates.length > 1) && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {branches.length > 1 ? (
+            <Select label="Which studio?" name="branch_id" options={branches} defaultValue={branchDefault} />
+          ) : (
+            <input type="hidden" name="branch_id" value={branchDefault} />
+          )}
+          {templates.length > 1 ? (
+            <Select label="Which form?" name="template_id" options={templates} />
+          ) : (
+            <input type="hidden" name="template_id" value={templates[0]?.value} />
+          )}
+        </div>
+      )}
+      {branches.length <= 1 && templates.length <= 1 && (
+        <>
+          <input type="hidden" name="branch_id" value={branchDefault} />
+          <input type="hidden" name="template_id" value={templates[0]?.value} />
+        </>
+      )}
+      <p className="text-lg font-semibold">Where will the client fill it in?</p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Select label="Branch" name="branch_id" options={branches} defaultValue={defaultBranchId} />
-        <Select label="Form" name="template_id" options={templates} />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <ModeButton mode="kiosk" title="Open on this tablet" help="Hand the tablet to the client. It clears itself after each form." />
-        <ModeButton mode="single_use" title="Show a QR code" help="The client fills it in on their own phone. Works once, for 24 hours." />
+        <ModeButton mode="kiosk" icon="tablet" title="On this tablet" help="Give the tablet to the client. It clears itself after each form." />
+        <ModeButton mode="single_use" icon="qr" title="On the client's phone" help="Shows a QR code for the client to scan. Works once." />
       </div>
     </form>
   );
 }
 
-function ModeButton({ mode, title, help }: { mode: string; title: string; help: string }) {
+function ModeButton({ mode, icon, title, help }: { mode: string; icon: IconName; title: string; help: string }) {
+  const { pending } = useFormStatus();
   return (
-    <div className="rounded-lg border border-zinc-200 p-4">
-      <p className="mb-3 text-sm text-zinc-600">{help}</p>
-      <SubmitButton name="mode" value={mode} pendingText="Opening…">
-        {title}
-      </SubmitButton>
-    </div>
+    <button
+      type="submit"
+      name="mode"
+      value={mode}
+      disabled={pending}
+      className="flex items-center gap-4 rounded-2xl border-2 border-zinc-900 bg-white p-5 text-left hover:bg-zinc-50 disabled:opacity-60"
+    >
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white">
+        <Icon name={icon} className="h-8 w-8" />
+      </span>
+      <span>
+        <span className="block text-xl font-bold">{pending ? "Opening…" : title}</span>
+        <span className="block text-base text-zinc-600">{help}</span>
+      </span>
+    </button>
   );
 }
