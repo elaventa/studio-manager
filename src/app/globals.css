@@ -30,6 +30,8 @@
 /* Slightly larger base size (17px): every rem-based size grows with it. */
 html {
   font-size: 106.25%;
+  /* Keep room for the scrollbar, so the header doesn't shift when a long page loads. */
+  scrollbar-gutter: stable;
 }
 
 body {

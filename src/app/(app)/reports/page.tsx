@@ -6,6 +6,7 @@ import { formatDate, zonedLocalToIso } from "@/lib/dates";
 import { todayIn } from "@/lib/forms/validate";
 import { PERIODS, daysBetween, nextDay, periodRange, rupees, type PeriodKey } from "@/lib/periods";
 import { Alert, Card, PageHeader } from "@/components/ui";
+import { DailyChart } from "./daily-chart";
 import { ReportsSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Reports · Studio Manager" };
@@ -71,7 +72,6 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
   const byArtist = group((r) => r.artist_id ?? "none");
   const byDay = new Map(group((r) => r.day).map((d) => [d.key, d]));
   const days = daysBetween(from, to);
-  const maxVisits = Math.max(1, ...days.map((d) => byDay.get(d)?.visits ?? 0));
 
   const link = (p: PeriodKey, b: string | null) => `/reports?period=${p}${b ? `&branch=${b}` : ""}`;
   const chip = (on: boolean) =>
@@ -114,23 +114,15 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
 
       {period !== "today" && (
         <Card>
-          <h2 className="mb-3 text-lg font-semibold">Visits each day</h2>
-          <div className="flex h-40 items-end gap-px overflow-hidden sm:gap-1" role="img" aria-label="Visits per day">
-            {days.map((d) => {
-              const v = byDay.get(d)?.visits ?? 0;
-              return (
-                <div key={d} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end" title={`${formatDate(d, tz)}: ${v} visits, ${rupees(byDay.get(d)?.amount ?? 0)}`}>
-                  {v > 0 && days.length <= 14 && <span className="mb-0.5 text-sm text-zinc-600">{v}</span>}
-                  {v > 0 && days.length > 14 && <span className="mb-0.5 hidden text-sm text-zinc-600 md:block">{v}</span>}
-                  <div className="w-full rounded-t bg-brand-600" style={{ height: `${(v / maxVisits) * 100}%`, minHeight: v ? 4 : 1 }} />
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-1 flex justify-between text-sm text-zinc-500">
-            <span>{formatDate(days[0], tz)}</span>
-            <span>{formatDate(days[days.length - 1], tz)}</span>
-          </div>
+          <DailyChart
+            days={days.map((d) => ({
+              date: d,
+              label: formatDate(d, tz),
+              weekday: new Date(d + "T12:00:00Z").toLocaleDateString("en-IN", { weekday: "short", timeZone: "UTC" }),
+              visits: byDay.get(d)?.visits ?? 0,
+              amount: byDay.get(d)?.amount ?? 0,
+            }))}
+          />
         </Card>
       )}
 
