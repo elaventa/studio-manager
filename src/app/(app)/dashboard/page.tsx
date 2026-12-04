@@ -67,10 +67,10 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
       <Card>
         <h2 className="mb-2 font-semibold">Coming next</h2>
         <p className="mb-2 text-sm text-zinc-600">
-          Consent forms are ready: open <Link href="/check-in" className="underline">Check-in</Link> to start one on a tablet or by QR code, and <Link href="/clients" className="underline">Clients</Link> for records and visits.
+          Consent forms are ready: open <Link href="/check-in" className="underline">Check-in</Link> to start one on a tablet or by QR code, <Link href="/clients" className="underline">Clients</Link> for records and visits, and <Link href="/follow-ups" className="underline">Follow-ups</Link> for today&apos;s WhatsApp messages.
         </p>
         <p className="text-sm text-zinc-600">
-          The daily follow-up list with one-tap WhatsApp, and the owner view by branch and artist.
+          The owner view by branch and artist, privacy tools and going online.
         </p>
       </Card>
     </div>

@@ -4,7 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
 // Paths anyone can open without signing in. "/f" is the public consent
 // form (tablet or QR) and "/api/intake" its upload and submit routes; they
 // are protected by the link token instead of a login.
-const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/auth", "/f", "/api/intake"];
+// "/p" is the client Pass, protected by its signed token.
+const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/auth", "/f", "/api/intake", "/p"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

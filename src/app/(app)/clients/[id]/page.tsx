@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate, formatDateTime } from "@/lib/dates";
 import { Alert, Badge, Card, LinkButton, PageHeader } from "@/components/ui";
 import { VISIT_STATUSES } from "@/lib/validation";
+import { passUrl } from "@/lib/pass";
+import { firstName, whatsappLink } from "@/lib/follow-ups/messages";
 
 export const metadata = { title: "Client · Studio Manager" };
 
@@ -108,6 +110,27 @@ async function Profile({
             ))}
           </dl>
           {client.notes && <p className="mt-4 whitespace-pre-line border-t border-zinc-100 pt-3 text-sm text-zinc-700">{client.notes}</p>}
+        </Card>
+
+        <Card className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-semibold">Client Pass</h2>
+            <p className="text-sm text-zinc-600">
+              A private link to their visits, aftercare and photos. It goes out with each aftercare message; you can also send it now.
+            </p>
+          </div>
+          {client.phone ? (
+            <a
+              href={whatsappLink(client.phone, `Hi ${firstName(client.full_name)}, here is your private ${member.business.name} pass with your visits, aftercare and photos: ${passUrl(client.id)}`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+            >
+              Send Pass on WhatsApp
+            </a>
+          ) : (
+            <span className="text-sm text-zinc-500">Add a phone number to send it.</span>
+          )}
         </Card>
 
         <Card>

@@ -184,12 +184,26 @@ supabase/migrations/          the schema
 
 **Not yet:** staff-only questions (artist, session date) are hidden on the client's form; staff will fill them on the visit, in the client records step. Uploads from abandoned forms stay in the bucket until a clean-up job is added. There is no rate limiting on the public routes yet (add it before going public).
 
+## Follow-ups and the client Pass
+
+**Follow-ups** (menu: Follow-ups). Marking a visit *Completed* creates its messages: aftercare on days 1, 3 and 7, a review request on day 2 and a healed-photo reminder on day 30. Each day the list shows what's due or overdue for one branch. Pick English, Hindi or Malayalam, tap **Open WhatsApp** (the message is pre-written for that client's number), send it, then **Mark sent** or **Skip**. *Undo* puts one back.
+
+- Review and healed-photo messages need the client's WhatsApp consent (the optional tick on the consent form). If a client withdraws it (client page > Edit > *Stop review and healed-photo messages*), those messages disappear from the list.
+- A review request needs the branch's Google review link (Branches).
+- The Hindi and Malayalam wording is in `src/lib/follow-ups/messages.ts`. Have a native speaker at the studio check it before real clients get it.
+
+**Client Pass.** Every aftercare message ends with a private link to the client's own page: their visits, the aftercare steps (in their language) and their photos. Staff can also send it from the client's page. It shows no health answers, ID or signatures.
+
+- The link is a signed token (client id + expiry, checked with a key derived from `SUPABASE_SECRET_KEY`). It works for 90 days; each new message carries a fresh one. Changing the secret key ends all existing Pass links.
+- Every view of the Pass and of each photo is written to the access log.
+- Erasing the client ends the Pass immediately.
+
 ## Known gaps (deliberate, for later slices)
 
 - Logo upload, a business settings page (name, privacy contact), and a business switcher for someone in two businesses.
 - Inviting an email that already has an account shows a message instead of linking it.
 - Onboarding isn't one transaction: if adding the first branch fails, you're sent to "Add branch" to finish.
-- Not yet: client records, follow-up list, owner view, Razorpay.
+- Not yet: owner view, self sign-up, Razorpay.
 
 ## Deploying (later)
 

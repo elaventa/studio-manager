@@ -40,7 +40,9 @@ const phone = z
   });
 
 const checkbox = z
-  .union([z.literal("on"), z.literal("true"), z.literal(""), z.null(), z.undefined()])
+  .union([z.literal("on"), z.literal("true"), z.literal(""), z.null()])
+  // An unticked checkbox is left out of the form data entirely.
+  .optional()
   .transform((v) => v === "on" || v === "true");
 
 // ---------------------------------------------------------------------------

@@ -337,6 +337,54 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      follow_up_rules: {
+        Row: {
+          id: string;
+          business_id: string;
+          name: string;
+          purpose: "aftercare" | "healed_photo" | "review" | "rebook" | "other";
+          service_types: string[] | null;
+          offset_days: number;
+          message_template: string;
+          requires_opt_in: boolean;
+          active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: {
+          name?: string;
+          offset_days?: number;
+          message_template?: string;
+          active?: boolean;
+        };
+        Relationships: [];
+      };
+      follow_up_tasks: {
+        Row: {
+          id: string;
+          business_id: string;
+          rule_id: string;
+          visit_id: string;
+          client_id: string;
+          branch_id: string;
+          due_date: string;
+          status: "pending" | "sent" | "skipped" | "failed";
+          channel: "whatsapp_link" | "whatsapp_api" | "sms" | "manual";
+          acted_by: string | null;
+          acted_at: string | null;
+          created_at: string;
+        };
+        Insert: never;
+        // Only these columns are granted to signed-in users.
+        Update: {
+          status?: "pending" | "sent" | "skipped" | "failed";
+          acted_by?: string | null;
+          acted_at?: string | null;
+        };
+        Relationships: [];
+      };
       access_log: {
         Row: {
           id: number;
@@ -349,7 +397,15 @@ export type Database = {
           detail: Json;
           at: string;
         };
-        Insert: never;
+        Insert: {
+          business_id: string;
+          actor_user_id?: string | null;
+          actor_member_id?: string | null;
+          action: string;
+          entity_type: string;
+          entity_id?: string | null;
+          detail?: Json;
+        };
         Update: never;
         Relationships: [];
       };
