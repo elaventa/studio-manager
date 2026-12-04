@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { canManageSetup, getMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Alert, Badge, Card, LinkButton, PageHeader } from "@/components/ui";
-import { summarizeHours } from "@/components/opening-hours-editor";
+import { summarizeHours } from "@/lib/opening-hours";
 import type { OpeningHours } from "@/lib/validation";
 
 export const metadata = { title: "Branches · Studio Manager" };
