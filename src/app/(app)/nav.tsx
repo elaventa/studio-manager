@@ -61,7 +61,7 @@ export function BottomNavLinks({ path }: { path: string }) {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2 text-[0.95rem] font-semibold ${on ? "text-brand-800" : "text-zinc-500"}`}
+            className={`flex min-w-0 flex-col items-center gap-0.5 whitespace-nowrap py-2 text-[15px] font-semibold ${on ? "text-brand-800" : "text-zinc-500"}`}
           >
             <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-brand-100 text-brand-700" : ""}`}>
               <Icon name={n.icon} className="h-6 w-6" />

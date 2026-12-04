@@ -63,3 +63,33 @@ body {
 /* Sideways chip rows on phones: scroll, but without a visible bar. */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---- Display settings (Settings > Text size and display) ---- */
+/* Text size: every rem-based size scales with the root font size. */
+html[data-text="small"] { font-size: 93.75%; }   /* 15px */
+html[data-text="large"] { font-size: 118.75%; }  /* 19px */
+html[data-text="xlarge"] { font-size: 131.25%; } /* 21px */
+
+/* Stronger contrast: darker greys and borders, underlined links. */
+html[data-contrast="high"] {
+  --color-zinc-200: oklch(70.5% 0.015 286.067);
+  --color-zinc-300: oklch(55.2% 0.016 285.938);
+  --color-zinc-400: oklch(44.2% 0.017 285.786);
+  --color-zinc-500: oklch(37% 0.013 285.805);
+  --color-zinc-600: oklch(27.4% 0.006 286.033);
+  --color-zinc-700: oklch(21% 0.006 285.885);
+  --color-brand-500: var(--color-brand-700);
+  --color-brand-600: var(--color-brand-800);
+  --color-brand-700: #3d1597;
+}
+html[data-contrast="high"] body { background-color: #ffffff; }
+html[data-contrast="high"] main a:not([class*="bg-"]) { text-decoration: underline; }
+
+/* Less motion: no shimmer, slides or fades. */
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

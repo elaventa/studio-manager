@@ -19,7 +19,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
                   <Logo />
                   <span
                     className="flex flex-col justify-center gap-1.5"
-                    style={{ height: 44 }}
+                    style={{ minHeight: "2.6rem" }}
                   >
                     <span className="skeleton block h-5 w-36 rounded-md" />
                     <span className="skeleton block h-4 w-24 rounded-md" />
@@ -63,7 +63,7 @@ async function BusinessName() {
       <Logo />
       <span
         className="flex min-w-0 flex-col justify-center"
-        style={{ height: 44 }}
+        style={{ minHeight: "2.6rem" }}
       >
         <span className="block truncate text-lg font-bold">
           {member.business.name}

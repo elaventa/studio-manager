@@ -30,6 +30,19 @@ async function SettingsList() {
   const canEdit = canManageSetup(member.role);
   return (
     <div className="space-y-3">
+      {/* Everyone can change how the app looks on their own device. */}
+      <Link
+        href="/settings/display"
+        className="flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm hover:border-brand-300 hover:shadow-md"
+      >
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-2xl font-bold text-brand-700" aria-hidden>
+          Aa
+        </span>
+        <span>
+          <span className="block text-lg font-semibold">Text size and display</span>
+          <span className="block text-base text-zinc-600">Bigger or smaller text, stronger contrast, less movement</span>
+        </span>
+      </Link>
       {canEdit &&
         ITEMS.map((i) => (
           <Link

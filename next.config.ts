@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   // Next 16 defaults. Pages that read the signed-in user stream in behind
   // <Suspense>. Never put tenant data in a "use cache" function.
   cacheComponents: true,
+  // Lets a phone or tablet on the same Wi-Fi use the dev server
+  // (http://<this PC's IP>:3000). Without this, Next blocks the page's
+  // scripts from other devices, so buttons that need JavaScript do nothing.
+  // Private network ranges only; development only.
+  allowedDevOrigins: ["10.*.*.*", "192.168.*.*", "172.*.*.*", "*.local"],
   partialPrefetching: true,
   turbopack: {
     rules: {
