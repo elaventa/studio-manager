@@ -1,0 +1,142 @@
+{
+  "format": 1,
+  "title": { "en": "Tattoo consent and health form", "hi": "टैटू सहमति और स्वास्थ्य फ़ॉर्म" },
+  "languages": ["en", "hi"],
+  "notice": {
+    "version": "2026-12-01",
+    "text": {
+      "en": "{{business_name}} collects your name, contact details, date of birth, ID, health answers, signature and photos of the tattoo area to check it is safe to tattoo you, keep a record of your consent, and send aftercare messages. We keep this for {{retention}} and then delete it. Staff of {{business_name}} can see it; we do not sell or share it. To see, correct or delete your data, or to withdraw consent, contact {{privacy_contact}}. You can also complain to the Data Protection Board of India."
+    },
+    "purposes": ["service_safety", "consent_record", "aftercare"],
+    "retention": "3 years after your last visit"
+  },
+  "sections": [
+    {
+      "id": "about_you",
+      "title": { "en": "About you" },
+      "fields": [
+        { "id": "full_name", "type": "text", "label": { "en": "Full name" }, "required": true,
+          "max_length": 120, "maps_to": "client.full_name" },
+        { "id": "phone", "type": "phone", "label": { "en": "Mobile number (WhatsApp)" }, "required": true,
+          "default_country": "IN", "maps_to": "client.phone" },
+        { "id": "email", "type": "email", "label": { "en": "Email" }, "required": false,
+          "maps_to": "client.email" },
+        { "id": "dob", "type": "date_of_birth", "label": { "en": "Date of birth" }, "required": true,
+          "min_age": 18, "under_age": "require_guardian", "maps_to": "client.date_of_birth" },
+        { "id": "instagram", "type": "text", "label": { "en": "Instagram handle" }, "required": false,
+          "maps_to": "client.custom.instagram" },
+        { "id": "heard_from", "type": "single_choice", "label": { "en": "How did you hear about us?" },
+          "display": "buttons", "allow_other": true,
+          "options": [
+            { "value": "google", "label": { "en": "Google" } },
+            { "value": "instagram", "label": { "en": "Instagram" } },
+            { "value": "friend", "label": { "en": "Friend" } },
+            { "value": "walk_in", "label": { "en": "Walking past" } }
+          ],
+          "maps_to": "client.custom.heard_from" }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": { "en": "Parent or guardian" },
+      "show_if": { "field": "dob", "age_under": 18 },
+      "fields": [
+        { "id": "guardian_info", "type": "paragraph",
+          "text": { "en": "Clients under 18 need a parent or guardian present, with their own ID." } },
+        { "id": "guardian_name", "type": "text", "label": { "en": "Guardian's full name" }, "required": true },
+        { "id": "guardian_relation", "type": "single_choice", "label": { "en": "Relationship" }, "required": true,
+          "options": [
+            { "value": "parent", "label": { "en": "Parent" } },
+            { "value": "legal_guardian", "label": { "en": "Legal guardian" } }
+          ] },
+        { "id": "guardian_id", "type": "id_document", "label": { "en": "Guardian's ID" }, "required": true,
+          "accepted": ["passport", "driving_licence", "voter_id", "aadhaar_masked"],
+          "capture_number": "last4", "photo": { "sides": ["front"] }, "sensitivity": "id" },
+        { "id": "guardian_signature", "type": "signature", "label": { "en": "Guardian's signature" },
+          "required": true, "signer": "guardian" }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": { "en": "Photo ID" },
+      "fields": [
+        { "id": "client_id_doc", "type": "id_document", "label": { "en": "Your photo ID" }, "required": true,
+          "accepted": ["passport", "driving_licence", "voter_id", "aadhaar_masked"],
+          "capture_number": "last4",
+          "photo": { "sides": ["front"], "capture": "camera" },
+          "sensitivity": "id",
+          "help": { "en": "For Aadhaar, please show the masked version (only the last 4 digits visible)." } }
+      ]
+    },
+    {
+      "id": "health",
+      "title": { "en": "Health questions" },
+      "fields": [
+        { "id": "allergies", "type": "yes_no", "label": { "en": "Any allergies (latex, inks, metals, medicines)?" },
+          "required": true, "details_if": "yes", "details_label": { "en": "Please describe" },
+          "sensitivity": "health", "flag_if": "yes" },
+        { "id": "conditions", "type": "multi_choice", "label": { "en": "Do any of these apply to you?" },
+          "required": false, "sensitivity": "health", "none_option": true,
+          "options": [
+            { "value": "diabetes", "label": { "en": "Diabetes" } },
+            { "value": "heart", "label": { "en": "Heart condition" } },
+            { "value": "blood_thinners", "label": { "en": "Taking blood thinners" } },
+            { "value": "epilepsy", "label": { "en": "Epilepsy or fainting" } },
+            { "value": "skin", "label": { "en": "Skin condition at the area" } },
+            { "value": "pregnant", "label": { "en": "Pregnant or breastfeeding" } }
+          ],
+          "flag_if": "any" },
+        { "id": "alcohol_24h", "type": "yes_no", "label": { "en": "Alcohol in the last 24 hours?" },
+          "required": true, "sensitivity": "health", "flag_if": "yes" },
+        { "id": "meal_today", "type": "yes_no", "label": { "en": "Have you eaten in the last 4 hours?" },
+          "required": true, "flag_if": "no" }
+      ]
+    },
+    {
+      "id": "the_work",
+      "title": { "en": "Your tattoo" },
+      "fields": [
+        { "id": "artist", "type": "staff_picker", "label": { "en": "Artist" }, "required": false,
+          "filter": { "is_artist": true }, "maps_to": "visit.artist_id", "staff_only": true },
+        { "id": "service", "type": "single_choice", "label": { "en": "Service" }, "required": true,
+          "display": "buttons", "maps_to": "visit.service_type",
+          "options": [
+            { "value": "tattoo", "label": { "en": "New tattoo" } },
+            { "value": "touch_up", "label": { "en": "Touch-up" } },
+            { "value": "cover_up", "label": { "en": "Cover-up" } }
+          ] },
+        { "id": "placement", "type": "body_area", "label": { "en": "Where on the body?" }, "required": true,
+          "multiple": false, "allow_note": true },
+        { "id": "design_notes", "type": "textarea", "label": { "en": "Design notes" }, "required": false,
+          "max_length": 1000, "maps_to": "visit.description" },
+        { "id": "size_cm", "type": "number", "label": { "en": "Approximate size" }, "unit": "cm",
+          "min": 1, "max": 200, "required": false },
+        { "id": "area_photo", "type": "photo", "label": { "en": "Photo of the area (before)" }, "required": false,
+          "max_files": 3, "capture": "camera", "file_kind": "area_photo", "sensitivity": "health" },
+        { "id": "session_date", "type": "date", "label": { "en": "Date" }, "required": true,
+          "default": "today", "staff_only": true }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": { "en": "Consent" },
+      "fields": [
+        { "id": "c_risks", "type": "consent", "required": true,
+          "statement": { "en": "I understand tattooing carries risks including infection, allergic reaction and scarring, and that results vary." } },
+        { "id": "c_truthful", "type": "consent", "required": true,
+          "statement": { "en": "My answers above are true. I am not under the influence of alcohol or drugs." } },
+        { "id": "c_aftercare", "type": "consent", "required": true,
+          "statement": { "en": "I will follow the aftercare instructions I am given." } },
+        { "id": "c_data", "type": "consent", "required": true, "purpose": "notice",
+          "statement": { "en": "I have read the privacy notice and agree to my data being used as described." } },
+        { "id": "c_photos_portfolio", "type": "consent", "required": false, "purpose": "portfolio",
+          "statement": { "en": "You may post photos of my tattoo (not my face) on your social media." } },
+        { "id": "c_whatsapp", "type": "consent", "required": false, "purpose": "marketing",
+          "maps_to": "client.whatsapp_opt_in",
+          "statement": { "en": "Send me a review request and healed-photo reminder on WhatsApp." } },
+        { "id": "client_signature", "type": "signature", "label": { "en": "Your signature" },
+          "required": true, "signer": "client" }
+      ]
+    }
+  ]
+}
