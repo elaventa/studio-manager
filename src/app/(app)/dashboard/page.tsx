@@ -6,11 +6,12 @@ import { formatDate, zonedLocalToIso } from "@/lib/dates";
 import { todayIn } from "@/lib/forms/validate";
 import { Icon, type IconName } from "@/components/icons";
 import { Alert, Card } from "@/components/ui";
-import { HomeSkeleton } from "@/components/skeletons";
+import { HomeSkeleton, MessagesSkeleton } from "@/components/skeletons";
+import { TodayBoard } from "./today-board";
 
 export const metadata = { title: "Home · Studio Manager" };
 
-// Home: the three daily jobs as big buttons, with today's numbers on them.
+// Home: today's clients (Waiting, With artist, Finished), then the daily jobs as big buttons.
 export default function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   return (
     <Suspense fallback={<HomeSkeleton />}>
@@ -61,6 +62,10 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
           Forms filled in today: <strong className="text-zinc-900">{formsToday.count ?? 0}</strong>
         </p>
       </div>
+
+      <Suspense fallback={<MessagesSkeleton />}>
+        <TodayBoard branchParam={typeof params.branch === "string" ? params.branch : undefined} />
+      </Suspense>
 
       <div className={`grid gap-4 sm:grid-cols-2 ${canManageSetup(member.role) ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <Tile href="/check-in" icon="form" title="New client" text="Fill in the consent form" tone="brand" />

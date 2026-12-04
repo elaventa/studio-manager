@@ -181,7 +181,8 @@ for (let daysAgo = 60; daysAgo >= 0; daysAgo--) {
     const [design, lo, hi] = pick(DESIGNS);
     const [area, areaText] = pick(PLACES);
     const service = chance(0.08) ? "touch_up" : chance(0.06) ? "cover_up" : "tattoo";
-    const at = istAt(daysAgo, between(10, 19), pick([0, 15, 30, 45]));
+    // Today's visits are in the past few hours, whatever time the script runs.
+    const at = daysAgo === 0 ? new Date(Date.now() - (40 + k * 50 + between(0, 20)) * 60000) : istAt(daysAgo, between(10, 19), pick([0, 15, 30, 45]));
     const status = daysAgo > 0 ? (chance(0.04) ? "cancelled" : "completed") : ["completed", "completed", "in_progress", "checked_in"][k] ?? "checked_in";
     const amount = service === "touch_up" ? pick([0, 500, 1000]) : Math.round(between(lo, hi) / 500) * 500;
     visits.push({
@@ -194,7 +195,7 @@ for (let daysAgo = 60; daysAgo >= 0; daysAgo--) {
       description: service === "touch_up" ? `Touch-up: ${design.toLowerCase()}, ${areaText}` : `${design}, ${areaText}`,
       status,
       visit_at: at.toISOString(),
-      completed_at: status === "completed" ? new Date(at.getTime() + between(60, 240) * 60000).toISOString() : null,
+      completed_at: status === "completed" ? new Date(Math.min(Date.now() - 60000, at.getTime() + between(60, 240) * 60000)).toISOString() : null,
       amount: status === "cancelled" ? null : amount,
       created_by: owner.id,
       _area: area,
