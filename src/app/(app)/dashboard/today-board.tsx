@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { zonedLocalToIso } from "@/lib/dates";
 import { todayIn } from "@/lib/forms/validate";
 import { TodayBoardView, type BoardVisit } from "./today-board-view";
+import { LiveRefresh } from "./live-refresh";
 
 // The studio's day in three columns: Waiting (form filled), With artist,
 // Finished. Staff move each client along with one tap.
@@ -77,9 +78,12 @@ export async function TodayBoard({ branchParam }: { branchParam?: string }) {
   return (
     <section aria-labelledby="today-title" className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="today-title" className="text-xl font-bold text-brand-950">
-          Today at {branch.name}
-        </h2>
+        <div>
+          <h2 id="today-title" className="text-xl font-bold text-brand-950">
+            Today at {branch.name}
+          </h2>
+          <LiveRefresh branchId={branch.id} />
+        </div>
         {branches.length > 1 && (
           <nav className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" aria-label="Studio">
             {branches.map((b) => (
