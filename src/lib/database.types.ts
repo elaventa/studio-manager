@@ -272,6 +272,87 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      visits: {
+        Row: {
+          id: string;
+          business_id: string;
+          branch_id: string;
+          client_id: string | null;
+          artist_id: string | null;
+          service_type: string | null;
+          description: string | null;
+          status: "checked_in" | "in_progress" | "completed" | "cancelled";
+          visit_at: string;
+          completed_at: string | null;
+          amount: number | null;
+          currency: string;
+          notes: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          business_id: string;
+          branch_id: string;
+          client_id?: string | null;
+          artist_id?: string | null;
+          service_type?: string | null;
+          description?: string | null;
+          status?: "checked_in" | "in_progress" | "completed" | "cancelled";
+          visit_at?: string;
+          amount?: number | null;
+          notes?: string | null;
+          created_by?: string | null;
+        };
+        Update: {
+          branch_id?: string;
+          artist_id?: string | null;
+          service_type?: string | null;
+          description?: string | null;
+          status?: "checked_in" | "in_progress" | "completed" | "cancelled";
+          visit_at?: string;
+          amount?: number | null;
+          notes?: string | null;
+        };
+        Relationships: [];
+      };
+      files: {
+        Row: {
+          id: string;
+          business_id: string;
+          client_id: string | null;
+          visit_id: string | null;
+          submission_id: string | null;
+          field_id: string | null;
+          kind: "signature" | "id_document" | "area_photo" | "work_photo" | "healed_photo" | "other";
+          sensitivity: "normal" | "health" | "id";
+          bucket: string;
+          path: string;
+          mime_type: string | null;
+          size_bytes: number | null;
+          uploaded_by: string | null;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      access_log: {
+        Row: {
+          id: number;
+          business_id: string;
+          actor_user_id: string | null;
+          actor_member_id: string | null;
+          action: string;
+          entity_type: string;
+          entity_id: string | null;
+          detail: Json;
+          at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
@@ -294,6 +375,18 @@ export type Database = {
           p_files?: Json;
         };
         Returns: string;
+      };
+      log_access: {
+        Args: { p_business_id: string; p_action: string; p_entity_type: string; p_entity_id: string; p_detail?: Json };
+        Returns: undefined;
+      };
+      open_submission: {
+        Args: { p_submission_id: string };
+        Returns: Database["public"]["Tables"]["form_submissions"]["Row"];
+      };
+      erase_client: {
+        Args: { p_client_id: string; p_reason?: string };
+        Returns: { bucket: string; path: string }[];
       };
     };
     Enums: { [_ in never]: never };

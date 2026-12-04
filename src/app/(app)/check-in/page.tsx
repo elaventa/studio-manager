@@ -118,7 +118,7 @@ async function CheckIn({ searchParams }: { searchParams: PageProps<"/check-in">[
           <ul className="divide-y divide-zinc-100 text-sm">
             {subs.data!.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span className="font-medium">{clientName.get(s.client_id) ?? "Client"}</span>
+                <Link href={`/clients/${s.client_id}`} className="font-medium underline">{clientName.get(s.client_id) ?? "Client"}</Link>
                 <span className="text-zinc-600">
                   {s.branch_id ? branchName.get(s.branch_id) : ""} · <Badge>{s.submitted_via === "qr" ? "QR" : s.submitted_via === "kiosk" ? "Tablet" : "Staff"}</Badge>{" "}
                   · {when(s.submitted_at)}
@@ -127,7 +127,7 @@ async function CheckIn({ searchParams }: { searchParams: PageProps<"/check-in">[
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-zinc-500">Client records with the signed answers and photos come in the next step.</p>
+        <p className="mt-3 text-xs text-zinc-500">Open a client to see their signed form, photos and visit, and to set the artist.</p>
       </Card>
     </div>
   );

@@ -5,6 +5,7 @@ import { getMember } from "@/lib/auth";
 const NAV = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/check-in", label: "Check-in" },
+  { href: "/clients", label: "Clients" },
   { href: "/settings/forms", label: "Forms" },
   { href: "/settings/branches", label: "Branches" },
   { href: "/settings/staff", label: "Staff" },

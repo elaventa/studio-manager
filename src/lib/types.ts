@@ -12,6 +12,10 @@ export type Member = Tables<"members">;
 export type FormTemplate = Tables<"form_templates">;
 export type FormTemplateVersion = Tables<"form_template_versions">;
 export type IntakeLink = Tables<"intake_links">;
+export type Client = Tables<"clients">;
+export type Visit = Tables<"visits">;
+export type FileRow = Tables<"files">;
+export type VisitStatus = Visit["status"];
 
 export type Role = Member["role"];
 export type Vertical = Business["vertical"];

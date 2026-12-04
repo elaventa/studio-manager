@@ -144,3 +144,55 @@ export function safeNext(next: unknown, fallback = "/dashboard"): string {
     ? next
     : fallback;
 }
+
+// ---------------------------------------------------------------------------
+// Clients and visits (staff screens)
+// ---------------------------------------------------------------------------
+const optionalDate = z
+  .string()
+  .optional()
+  .transform((v) => (v ? v : null))
+  .pipe(z.iso.date("Pick a valid date").nullable());
+
+const optionalUuid = z
+  .string()
+  .optional()
+  .transform((v) => (v ? v : null))
+  .pipe(z.uuid().nullable());
+
+export const clientSchema = z.object({
+  full_name: z.string().trim().min(1, "Enter the client's name").max(120),
+  phone: phone.refine((v) => v === null || /^\+[1-9][0-9]{6,14}$/.test(v), "Enter a valid mobile number"),
+  email: optionalText(254).refine((v) => v === null || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Enter a valid email"),
+  date_of_birth: optionalDate,
+  gender: optionalText(40),
+  notes: optionalText(2000),
+  stop_whatsapp: checkbox,
+});
+
+export const VISIT_STATUSES = [
+  { value: "checked_in", label: "Checked in" },
+  { value: "in_progress", label: "In progress" },
+  { value: "completed", label: "Completed" },
+  { value: "cancelled", label: "Cancelled" },
+] as const;
+
+export const visitSchema = z.object({
+  branch_id: z.uuid("Choose a branch"),
+  artist_id: optionalUuid,
+  service_type: optionalText(40),
+  description: optionalText(1000),
+  visit_at: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Pick the date and time"),
+  amount: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.trim() !== "" ? Number(v) : null))
+    .refine((v) => v === null || (Number.isFinite(v) && v >= 0 && v < 10_000_000), "Enter an amount in rupees"),
+  status: z.enum(["checked_in", "in_progress", "completed", "cancelled"]),
+  notes: optionalText(2000),
+});
+
+export const eraseSchema = z.object({
+  confirm_name: z.string().trim().min(1, "Type the client's name to confirm"),
+  reason: z.string().trim().min(3, "Say why, for example: client asked by WhatsApp on 4 Dec").max(300),
+});
