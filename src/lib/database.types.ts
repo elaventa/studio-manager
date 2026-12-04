@@ -410,7 +410,21 @@ export type Database = {
         Relationships: [];
       };
     };
-    Views: { [_ in never]: never };
+    Views: {
+      // security_invoker view: the caller's RLS applies.
+      visit_stats_daily: {
+        Row: {
+          business_id: string;
+          branch_id: string;
+          artist_id: string | null;
+          day: string;
+          visits: number;
+          completed: number;
+          amount: number;
+        };
+        Relationships: [];
+      };
+    };
     Functions: {
       create_business: {
         Args: { p_name: string; p_vertical?: string; p_owner_name?: string };

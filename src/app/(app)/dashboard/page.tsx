@@ -67,6 +67,10 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
         />
       </div>
 
+      {canManageSetup(member.role) && (
+        <Tile href="/reports" icon="chart" title="Reports" text="Visits and takings by studio and artist" />
+      )}
+
       <p className="text-base text-zinc-600">
         Forms filled in today: <strong className="text-zinc-900">{formsToday.count ?? 0}</strong>
       </p>

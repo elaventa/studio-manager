@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/ui";
 export const metadata = { title: "Settings · Studio Manager" };
 
 const ITEMS: { href: string; label: string; help: string; icon: IconName }[] = [
+  { href: "/reports", label: "Reports", help: "Visits and takings by day, studio and artist", icon: "chart" },
   { href: "/settings/branches", label: "Branches", help: "Your studios, opening hours and Google review links", icon: "store" },
   { href: "/settings/staff", label: "Staff and artists", help: "Who works here, and who can sign in", icon: "people" },
   { href: "/settings/forms", label: "Consent form", help: "The questions clients answer", icon: "form" },
