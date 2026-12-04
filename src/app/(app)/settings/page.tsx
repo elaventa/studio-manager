@@ -34,9 +34,9 @@ async function SettingsList() {
           <Link
             key={i.href}
             href={i.href}
-            className="flex items-center gap-4 rounded-2xl border-2 border-zinc-200 bg-white p-4 hover:border-zinc-400"
+            className="flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm hover:border-brand-300 hover:shadow-md"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-100">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Icon name={i.icon} className="h-7 w-7" />
             </span>
             <span>
@@ -47,8 +47,8 @@ async function SettingsList() {
         ))}
       {!canEdit && <p className="text-base text-zinc-600">Only the owner or a manager can change the studio settings.</p>}
       <form action="/auth/signout" method="post" className="pt-4">
-        <button className="flex w-full items-center gap-4 rounded-2xl border-2 border-zinc-200 bg-white p-4 text-left hover:border-zinc-400">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-100">
+        <button className="flex w-full items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 text-left shadow-sm hover:border-brand-300 hover:shadow-md">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
             <Icon name="logout" className="h-7 w-7" />
           </span>
           <span>

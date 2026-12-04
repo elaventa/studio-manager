@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getMember } from "@/lib/auth";
 import { Icon } from "@/components/icons";
+import { Logo } from "@/components/logo";
 import { BottomNav, BottomNavLinks, TopNav, TopNavLinks } from "./nav";
 
 // The header is static and loads instantly; the business name streams in.
@@ -9,9 +10,9 @@ import { BottomNav, BottomNavLinks, TopNav, TopNavLinks } from "./nav";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white">
+      <header className="sticky top-0 z-10 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2.5">
-          <Suspense fallback={<span className="text-lg font-bold">Studio Manager</span>}>
+          <Suspense fallback={<span className="flex items-center gap-2.5 text-lg font-bold"><Logo />Studio Manager</span>}>
             <BusinessName />
           </Suspense>
           <Suspense fallback={<TopNavLinks path="" />}>
@@ -19,7 +20,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           </Suspense>
           <Link
             href="/settings"
-            className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-2 text-base font-medium text-zinc-700 hover:bg-zinc-100"
+            className="ml-auto flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-base font-semibold text-zinc-700 hover:bg-brand-50 hover:text-brand-800"
           >
             <Icon name="settings" className="h-6 w-6" />
             <span>Settings</span>
@@ -38,9 +39,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 async function BusinessName() {
   const member = await getMember();
   return (
-    <Link href="/dashboard" className="min-w-0 leading-tight">
-      <span className="block truncate text-lg font-bold">{member.business.name}</span>
-      <span className="block truncate text-base text-zinc-500">{member.display_name}</span>
+    <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 leading-tight">
+      <Logo />
+      <span className="min-w-0">
+        <span className="block truncate text-lg font-bold">{member.business.name}</span>
+        <span className="block truncate text-base text-zinc-500">{member.display_name}</span>
+      </span>
     </Link>
   );
 }

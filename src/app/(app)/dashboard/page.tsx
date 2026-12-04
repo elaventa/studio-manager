@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { canManageSetup, getMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { zonedLocalToIso } from "@/lib/dates";
+import { formatDate, zonedLocalToIso } from "@/lib/dates";
 import { todayIn } from "@/lib/forms/validate";
 import { Icon, type IconName } from "@/components/icons";
 import { Alert, Card } from "@/components/ui";
@@ -51,29 +51,31 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
       {params.welcome && <Alert kind="success">Your business is set up. Next, check your branches and add your team.</Alert>}
       {params.denied && <Alert>Only the owner or a manager can open that page.</Alert>}
 
-      <h1 className="text-2xl font-bold sm:text-3xl">
-        {hello}, {member.display_name.split(" ")[0]}
-      </h1>
+      <div>
+        <p className="text-base font-medium text-brand-700">{formatDate(today, tz)}</p>
+        <h1 className="text-2xl font-bold text-brand-950 sm:text-3xl">
+          {hello}, {member.display_name.split(" ")[0]}
+        </h1>
+        <p className="mt-1 text-base text-zinc-600">
+          Forms filled in today: <strong className="text-zinc-900">{formsToday.count ?? 0}</strong>
+        </p>
+      </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Tile href="/check-in" icon="form" title="New client" text="Fill in the consent form" tone="dark" />
-        <Tile href="/clients" icon="search" title="Find a client" text="By name or phone number" />
+      <div className={`grid gap-4 sm:grid-cols-2 ${canManageSetup(member.role) ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <Tile href="/check-in" icon="form" title="New client" text="Fill in the consent form" tone="brand" />
+        <Tile href="/clients" icon="search" title="Find a client" text="By name or phone number" tone="sky" />
         <Tile
           href="/follow-ups"
           icon="message"
           title="Messages"
           text={msgCount === 0 ? "Nothing to send today" : `${msgCount} to send today`}
           badge={msgCount > 0 ? msgCount : undefined}
+          tone="green"
         />
+        {canManageSetup(member.role) && (
+          <Tile href="/reports" icon="chart" title="Reports" text="Visits and takings by studio and artist" tone="amber" />
+        )}
       </div>
-
-      {canManageSetup(member.role) && (
-        <Tile href="/reports" icon="chart" title="Reports" text="Visits and takings by studio and artist" />
-      )}
-
-      <p className="text-base text-zinc-600">
-        Forms filled in today: <strong className="text-zinc-900">{formsToday.count ?? 0}</strong>
-      </p>
 
       {canManageSetup(member.role) && setupLeft > 0 && (
         <Card>
@@ -96,6 +98,17 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
   );
 }
 
+// Each daily job has its own colour, so people can find it by colour too.
+const TONES = {
+  brand: {
+    tile: "bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-900/20 hover:from-brand-700 hover:to-brand-900",
+    icon: "bg-white/15 text-white",
+  },
+  sky: { tile: "border border-sky-100 bg-white shadow-sm hover:border-sky-300 hover:shadow-md", icon: "bg-sky-100 text-sky-700" },
+  green: { tile: "border border-emerald-100 bg-white shadow-sm hover:border-emerald-300 hover:shadow-md", icon: "bg-emerald-100 text-emerald-700" },
+  amber: { tile: "border border-amber-100 bg-white shadow-sm hover:border-amber-300 hover:shadow-md", icon: "bg-amber-100 text-amber-700" },
+} as const;
+
 function Tile({
   href,
   icon,
@@ -108,23 +121,22 @@ function Tile({
   icon: IconName;
   title: string;
   text: string;
-  tone?: "dark";
+  tone: keyof typeof TONES;
   badge?: number;
 }) {
-  const dark = tone === "dark";
+  const t = TONES[tone];
+  const filled = tone === "brand";
   return (
     <Link
       href={href}
-      className={`relative flex items-center gap-4 rounded-2xl border-2 p-5 sm:flex-col sm:items-start ${
-        dark ? "border-zinc-900 bg-zinc-900 text-white hover:bg-zinc-800" : "border-zinc-200 bg-white hover:border-zinc-400"
-      }`}
+      className={`relative flex items-center gap-4 rounded-2xl p-5 transition sm:flex-col sm:items-start ${t.tile}`}
     >
-      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${dark ? "bg-white/15" : "bg-zinc-100"}`}>
+      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${t.icon}`}>
         <Icon name={icon} className="h-8 w-8" />
       </span>
       <span>
         <span className="block text-xl font-bold">{title}</span>
-        <span className={`block text-base ${dark ? "text-zinc-200" : "text-zinc-600"}`}>{text}</span>
+        <span className={`block text-base ${filled ? "text-brand-100" : "text-zinc-600"}`}>{text}</span>
       </span>
       {badge !== undefined && (
         <span className="absolute right-4 top-4 flex h-8 min-w-8 items-center justify-center rounded-full bg-green-600 px-2 text-base font-bold text-white">

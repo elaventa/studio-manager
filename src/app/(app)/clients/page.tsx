@@ -78,7 +78,7 @@ async function ClientList({ searchParams }: { searchParams: PageProps<"/clients"
           className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base shadow-sm"
           aria-label="Search clients"
         />
-        <button className="rounded-lg bg-zinc-900 px-4 py-2 text-base font-medium text-white">Search</button>
+        <button className="rounded-lg bg-brand-700 px-4 py-2 text-base font-medium text-white">Search</button>
       </form>
 
       {clients.length === 0 ? (

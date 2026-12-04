@@ -8,7 +8,7 @@ import type { Uploader } from "@/components/intake/uploads";
 
 const input =
   "w-full min-h-14 rounded-xl border-2 border-zinc-300 bg-white px-4 py-3 text-lg text-zinc-900 " +
-  "focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900";
+  "focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-600";
 
 type Props = {
   field: FormField;
@@ -135,7 +135,7 @@ function Control({ field, value, onChange, lang, today, upload, staff }: Props) 
     case "consent": {
       const accepted = (value as { accepted?: boolean } | undefined)?.accepted === true;
       return (
-        <label className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 ${accepted ? "border-zinc-900 bg-zinc-50" : "border-zinc-300 bg-white"}`}>
+        <label className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 ${accepted ? "border-brand-700 bg-zinc-50" : "border-zinc-300 bg-white"}`}>
           <input type="checkbox" className="mt-0.5 h-6 w-6 shrink-0" checked={accepted} onChange={(e) => onChange({ accepted: e.target.checked })} />
           <span className="text-zinc-900">
             {t(field.statement, lang)}
@@ -309,7 +309,7 @@ function Chip({ on, onClick, children, wide }: { on: boolean; onClick: () => voi
       aria-pressed={on}
       onClick={onClick}
       className={`min-h-12 rounded-xl border-2 px-5 py-2 text-lg ${wide ? "min-w-28" : ""} ${
-        on ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50"
+        on ? "border-brand-700 bg-brand-700 text-white" : "border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50"
       }`}
     >
       {on && <span aria-hidden>✓ </span>}

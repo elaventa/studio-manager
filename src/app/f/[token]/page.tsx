@@ -7,19 +7,28 @@ import { todayIn } from "@/lib/forms/validate";
 // the client's phone (QR link). No login: the link token is the key, and
 // the page only ever talks to our own server routes.
 
-export const metadata = { title: "Consent form", referrer: "no-referrer" as const };
+export const metadata = {
+  title: "Consent form",
+  referrer: "no-referrer" as const,
+};
 
 export default function IntakePage({ params }: PageProps<"/f/[token]">) {
   return (
-    <main className="mx-auto min-h-screen max-w-2xl px-4 py-6 sm:py-10">
-      <Suspense fallback={<p className="text-zinc-500">Loading the form…</p>}>
-        <IntakeLoader params={params} />
-      </Suspense>
+    <main className="min-h-screen bg-gradient-to-b from-brand-100 via-[#f6f5fb] to-[#f6f5fb]">
+      <div className="mx-auto max-w-2xl px-4 py-6 sm:py-10">
+        <Suspense fallback={<p className="text-zinc-500">Loading the form…</p>}>
+          <IntakeLoader params={params} />
+        </Suspense>
+      </div>
     </main>
   );
 }
 
-async function IntakeLoader({ params }: { params: PageProps<"/f/[token]">["params"] }) {
+async function IntakeLoader({
+  params,
+}: {
+  params: PageProps<"/f/[token]">["params"];
+}) {
   const { token } = await params;
   const form = await loadIntakeForm(token);
 
@@ -28,7 +37,8 @@ async function IntakeLoader({ params }: { params: PageProps<"/f/[token]">["param
       <div className="rounded-xl border border-zinc-200 bg-white p-6 text-center shadow-sm">
         <h1 className="text-xl font-semibold">This form link has expired</h1>
         <p className="mt-2 text-zinc-600">
-          It may have been used already, or it is more than a day old. Please ask the studio for a new QR code.
+          It may have been used already, or it is more than a day old. Please
+          ask the studio for a new QR code.
         </p>
       </div>
     );

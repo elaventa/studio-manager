@@ -60,9 +60,9 @@ function ModeButton({ mode, icon, title, help }: { mode: string; icon: IconName;
       name="mode"
       value={mode}
       disabled={pending}
-      className="flex items-center gap-4 rounded-2xl border-2 border-zinc-900 bg-white p-5 text-left hover:bg-zinc-50 disabled:opacity-60"
+      className="flex items-center gap-4 rounded-2xl border-2 border-brand-700 bg-white p-5 text-left hover:bg-zinc-50 disabled:opacity-60"
     >
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
         <Icon name={icon} className="h-8 w-8" />
       </span>
       <span>

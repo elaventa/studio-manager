@@ -32,7 +32,7 @@ export function LoginForm() {
           required
           errors={state.fieldErrors?.password}
         />
-        <SubmitButton pendingText="Signing in…">Sign in</SubmitButton>
+        <SubmitButton wide pendingText="Signing in…">Sign in</SubmitButton>
       </form>
       <div className="mt-4 flex justify-between text-sm text-zinc-600">
         <Link href="/forgot-password" className="underline">Forgot password?</Link>
@@ -64,7 +64,7 @@ export function SignupForm() {
             help="At least 8 characters"
             errors={state.fieldErrors?.password}
           />
-          <SubmitButton pendingText="Creating…">Create account</SubmitButton>
+          <SubmitButton wide pendingText="Creating…">Create account</SubmitButton>
         </form>
       )}
       <p className="mt-4 text-sm text-zinc-600">
@@ -85,7 +85,7 @@ export function ForgotPasswordForm() {
         <form action={action} className="space-y-4">
           {state.error && <Alert>{state.error}</Alert>}
           <Field label="Email" name="email" type="email" autoComplete="email" required errors={state.fieldErrors?.email} />
-          <SubmitButton pendingText="Sending…">Send reset link</SubmitButton>
+          <SubmitButton wide pendingText="Sending…">Send reset link</SubmitButton>
         </form>
       )}
       <p className="mt-4 text-sm text-zinc-600">

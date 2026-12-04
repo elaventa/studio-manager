@@ -68,7 +68,7 @@ export function PhotoPicker({
               <button
                 type="button"
                 onClick={() => remove(p)}
-                className="absolute -right-3 -top-3 h-10 w-10 rounded-full bg-zinc-900 text-2xl leading-none text-white"
+                className="absolute -right-3 -top-3 h-10 w-10 rounded-full bg-brand-700 text-2xl leading-none text-white"
                 aria-label="Remove photo"
               >
                 ×
@@ -78,7 +78,7 @@ export function PhotoPicker({
         </div>
       )}
       {paths.length < max && (
-        <label className={`inline-flex min-h-14 cursor-pointer items-center gap-2 rounded-xl border-2 border-zinc-900 bg-white px-5 text-lg font-semibold ${busy ? "opacity-60" : ""}`}>
+        <label className={`inline-flex min-h-14 cursor-pointer items-center gap-2 rounded-xl border-2 border-brand-700 bg-white px-5 text-lg font-semibold ${busy ? "opacity-60" : ""}`}>
           <span aria-hidden>📷</span>
           {busy ? "Uploading…" : paths.length ? "Add another photo" : label}
           <input

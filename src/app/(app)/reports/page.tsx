@@ -74,7 +74,7 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
 
   const link = (p: PeriodKey, b: string | null) => `/reports?period=${p}${b ? `&branch=${b}` : ""}`;
   const chip = (on: boolean) =>
-    `rounded-full border-2 px-4 py-2 text-base font-medium ${on ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`;
+    `rounded-full border-2 px-4 py-2 text-base font-medium ${on ? "border-brand-700 bg-brand-700 text-white" : "border-zinc-300 bg-white"}`;
 
   return (
     <div className="space-y-6">
@@ -120,7 +120,7 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
               return (
                 <div key={d} className="flex h-full flex-1 flex-col items-center justify-end" title={`${formatDate(d, tz)}: ${v} visits, ${rupees(byDay.get(d)?.amount ?? 0)}`}>
                   {v > 0 && <span className="mb-0.5 text-sm text-zinc-600">{v}</span>}
-                  <div className="w-full rounded-t bg-zinc-800" style={{ height: `${(v / maxVisits) * 100}%`, minHeight: v ? 4 : 1 }} />
+                  <div className="w-full rounded-t bg-brand-600" style={{ height: `${(v / maxVisits) * 100}%`, minHeight: v ? 4 : 1 }} />
                 </div>
               );
             })}

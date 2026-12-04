@@ -96,7 +96,7 @@ export function FollowUpCard({ item }: { item: FollowUpItem }) {
                 type="button"
                 onClick={() => choose(l.code)}
                 aria-pressed={msg.lang === l.code}
-                className={`rounded-full border-2 px-3 py-1.5 text-base font-medium ${msg.lang === l.code ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300"}`}
+                className={`rounded-full border-2 px-3 py-1.5 text-base font-medium ${msg.lang === l.code ? "border-brand-700 bg-brand-700 text-white" : "border-zinc-300"}`}
               >
                 {l.label}
               </button>

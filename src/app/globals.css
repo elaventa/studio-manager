@@ -4,6 +4,22 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Brand colour: a deep ink violet (tattoo ink), used for main buttons,
+   the selected menu item and highlights. 700 on white passes WCAG AA. */
+@theme {
+  --color-brand-50: #f4f2ff;
+  --color-brand-100: #ebe6ff;
+  --color-brand-200: #d8cfff;
+  --color-brand-300: #b9a8fd;
+  --color-brand-400: #9677f8;
+  --color-brand-500: #7a4ef1;
+  --color-brand-600: #6633e3;
+  --color-brand-700: #5526c4;
+  --color-brand-800: #46219f;
+  --color-brand-900: #3a1e80;
+  --color-brand-950: #230f52;
+}
+
 /* Easier to read for older eyes: the light greys used for secondary text
    are one step darker than Tailwind's defaults. */
 @theme {
@@ -18,11 +34,12 @@ html {
 
 body {
   font-family: var(--font-sans);
+  background-color: #f6f5fb;
   line-height: 1.55;
 }
 
 /* A clear focus ring for keyboard and switch users. */
 :focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid var(--color-brand-500);
   outline-offset: 2px;
 }

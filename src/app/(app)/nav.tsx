@@ -33,7 +33,7 @@ export function TopNavLinks({ path }: { path: string }) {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-base font-medium ${on ? "bg-zinc-900 text-white" : "text-zinc-700 hover:bg-zinc-100"}`}
+            className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-base font-semibold ${on ? "bg-brand-100 text-brand-800" : "text-zinc-700 hover:bg-brand-50 hover:text-brand-800"}`}
           >
             <Icon name={n.icon} className="h-5 w-5" />
             {n.label}
@@ -51,7 +51,7 @@ export function BottomNav() {
 export function BottomNavLinks({ path }: { path: string }) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-zinc-200 bg-white/95 shadow-[0_-4px_16px_rgba(30,20,60,0.06)] backdrop-blur/95 shadow-[0_-4px_16px_rgba(30,20,60,0.06)] backdrop-blur pb-[env(safe-area-inset-bottom)] lg:hidden"
       aria-label="Main"
     >
       {MAIN_NAV.map((n) => {
@@ -61,9 +61,9 @@ export function BottomNavLinks({ path }: { path: string }) {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2 text-base font-semibold ${on ? "text-zinc-900" : "text-zinc-500"}`}
+            className={`flex flex-col items-center gap-0.5 py-2 text-[0.95rem] font-semibold ${on ? "text-brand-800" : "text-zinc-500"}`}
           >
-            <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-zinc-900 text-white" : ""}`}>
+            <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-brand-100 text-brand-700" : ""}`}>
               <Icon name={n.icon} className="h-6 w-6" />
             </span>
             {n.label}

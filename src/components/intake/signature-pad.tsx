@@ -133,7 +133,7 @@ export function SignaturePad({
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {!saved && (
-          <button type="button" onClick={save} disabled={!hasInk || busy} className="rounded-lg bg-zinc-900 px-4 py-2.5 text-base font-medium text-white disabled:opacity-50">
+          <button type="button" onClick={save} disabled={!hasInk || busy} className="rounded-lg bg-brand-700 px-4 py-2.5 text-base font-medium text-white disabled:opacity-50">
             {busy ? "Saving…" : "Use this signature"}
           </button>
         )}

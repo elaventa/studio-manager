@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-zinc-200 bg-white p-5 shadow-sm ${className}`}>
+    <div className={`rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(30,20,60,0.04),0_4px_16px_rgba(30,20,60,0.05)] ${className}`}>
       {children}
     </div>
   );
@@ -23,7 +23,7 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold text-zinc-900 sm:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-bold text-brand-950 sm:text-3xl">{title}</h1>
         {description && <p className="mt-1 text-base text-zinc-600">{description}</p>}
       </div>
       {action}
@@ -33,7 +33,7 @@ export function PageHeader({
 
 const inputClass =
   "w-full min-h-12 rounded-lg border-2 border-zinc-300 bg-white px-3 py-2.5 text-lg text-zinc-900 " +
-  "focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900 disabled:bg-zinc-100";
+  "focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-600 disabled:bg-zinc-100";
 
 type FieldProps = {
   label: string;
@@ -146,15 +146,15 @@ export function buttonClass(variant: "primary" | "secondary" | "danger" = "prima
     "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-semibold " +
     "transition disabled:cursor-not-allowed disabled:opacity-60";
   return {
-    primary: `${base} bg-zinc-900 text-white hover:bg-zinc-700`,
-    secondary: `${base} border-2 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50`,
+    primary: `${base} bg-brand-700 text-white shadow-sm shadow-brand-900/20 hover:bg-brand-800`,
+    secondary: `${base} border-2 border-brand-200 bg-white text-brand-800 hover:border-brand-300 hover:bg-brand-50`,
     danger: `${base} bg-red-600 text-white hover:bg-red-700`,
   }[variant];
 }
 
 export function Badge({ children, tone = "zinc" }: { children: ReactNode; tone?: "zinc" | "green" | "amber" }) {
   const styles = {
-    zinc: "bg-zinc-100 text-zinc-700",
+    zinc: "bg-brand-50 text-brand-800",
     green: "bg-green-100 text-green-800",
     amber: "bg-amber-100 text-amber-800",
   }[tone];

@@ -132,7 +132,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
                 key={l}
                 type="button"
                 onClick={() => setLang(l)}
-                className={`rounded-full border px-3 py-1 text-base ${lang === l ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`}
+                className={`rounded-full border px-3 py-1 text-base ${lang === l ? "border-brand-700 bg-brand-700 text-white" : "border-zinc-300 bg-white"}`}
               >
                 {LANGUAGE_NAMES[l] ?? l}
               </button>
@@ -154,7 +154,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
               setStep({ kind: "section", index: 0 });
               scrollTop();
             }}
-            className="min-h-14 w-full rounded-xl bg-zinc-900 px-6 text-lg font-bold text-white sm:w-auto"
+            className="min-h-14 w-full rounded-xl bg-brand-700 px-6 text-lg font-bold text-white sm:w-auto"
           >
             I have read this. Start the form
           </button>
@@ -167,7 +167,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
             Step {step.index + 1} of {sections.length}
           </p>
           <div className="mb-1 h-1.5 overflow-hidden rounded-full bg-zinc-100">
-            <div className="h-full bg-zinc-900 transition-all" style={{ width: `${((step.index + 1) / sections.length) * 100}%` }} />
+            <div className="h-full bg-brand-700 transition-all" style={{ width: `${((step.index + 1) / sections.length) * 100}%` }} />
           </div>
           {sections[step.index].section.title && (
             <h2 className="mt-4 text-2xl font-bold">{t(sections[step.index].section.title, lang)}</h2>
@@ -214,7 +214,7 @@ function IntakeFlow({ schema, business, branchName, mode, today, token, template
               type="button"
               onClick={next}
               disabled={submitting}
-              className="min-h-14 flex-1 rounded-xl bg-zinc-900 px-8 text-lg font-bold text-white disabled:opacity-60 sm:flex-none"
+              className="min-h-14 flex-1 rounded-xl bg-brand-700 px-8 text-lg font-bold text-white disabled:opacity-60 sm:flex-none"
             >
               {step.index < sections.length - 1 ? "Next →" : submitting ? "Sending…" : mode === "preview" ? "Finish preview" : "Submit form ✓"}
             </button>
@@ -253,7 +253,7 @@ function Done({ mode, onRestart }: { mode: IntakeFormProps["mode"]; onRestart: (
       {mode === "kiosk" && (
         <>
           <p className="mt-2 text-green-900">Please hand the tablet back to the studio.</p>
-          <button type="button" onClick={onRestart} className="mt-6 rounded-lg bg-zinc-900 px-5 py-3 text-base font-medium text-white">
+          <button type="button" onClick={onRestart} className="mt-6 rounded-lg bg-brand-700 px-5 py-3 text-base font-medium text-white">
             Start the next client
           </button>
           <p className="mt-3 text-base text-green-800">Clears by itself in {Math.max(left, 0)} seconds.</p>

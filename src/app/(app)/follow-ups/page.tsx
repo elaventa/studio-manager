@@ -149,7 +149,7 @@ async function FollowUps({ searchParams }: { searchParams: PageProps<"/follow-up
               key={b.id}
               href={`/follow-ups?branch=${b.id}`}
               aria-current={b.id === branch.id ? "true" : undefined}
-              className={`rounded-full border-2 px-4 py-2 text-base font-medium ${b.id === branch.id ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 bg-white"}`}
+              className={`rounded-full border-2 px-4 py-2 text-base font-medium ${b.id === branch.id ? "border-brand-700 bg-brand-700 text-white" : "border-zinc-300 bg-white"}`}
             >
               {b.name}
             </Link>
