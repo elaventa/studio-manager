@@ -115,12 +115,13 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
       {period !== "today" && (
         <Card>
           <h2 className="mb-3 text-lg font-semibold">Visits each day</h2>
-          <div className="flex h-40 items-end gap-1" role="img" aria-label="Visits per day">
+          <div className="flex h-40 items-end gap-px overflow-hidden sm:gap-1" role="img" aria-label="Visits per day">
             {days.map((d) => {
               const v = byDay.get(d)?.visits ?? 0;
               return (
-                <div key={d} className="flex h-full flex-1 flex-col items-center justify-end" title={`${formatDate(d, tz)}: ${v} visits, ${rupees(byDay.get(d)?.amount ?? 0)}`}>
-                  {v > 0 && <span className="mb-0.5 text-sm text-zinc-600">{v}</span>}
+                <div key={d} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end" title={`${formatDate(d, tz)}: ${v} visits, ${rupees(byDay.get(d)?.amount ?? 0)}`}>
+                  {v > 0 && days.length <= 14 && <span className="mb-0.5 text-sm text-zinc-600">{v}</span>}
+                  {v > 0 && days.length > 14 && <span className="mb-0.5 hidden text-sm text-zinc-600 md:block">{v}</span>}
                   <div className="w-full rounded-t bg-brand-600" style={{ height: `${(v / maxVisits) * 100}%`, minHeight: v ? 4 : 1 }} />
                 </div>
               );
