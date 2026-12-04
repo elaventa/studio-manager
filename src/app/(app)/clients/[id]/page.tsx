@@ -8,6 +8,7 @@ import { Alert, Badge, Card, LinkButton, PageHeader } from "@/components/ui";
 import { VISIT_STATUSES } from "@/lib/validation";
 import { passUrl } from "@/lib/pass";
 import { firstName, whatsappLink } from "@/lib/follow-ups/messages";
+import { DetailSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Client · Studio Manager" };
 
@@ -16,7 +17,7 @@ const STATUS_TONE = { checked_in: "amber", in_progress: "amber", completed: "gre
 
 export default function ClientPage({ params, searchParams }: PageProps<"/clients/[id]">) {
   return (
-    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<DetailSkeleton />}>
       <Profile params={params} searchParams={searchParams} />
     </Suspense>
   );

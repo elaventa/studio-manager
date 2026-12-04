@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui";
 import { MemberForm } from "../member-form";
 import { createMember } from "../actions";
+import { FormSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Add person · Studio Manager" };
 
@@ -11,7 +12,7 @@ export default function NewMemberPage() {
   return (
     <>
       <PageHeader title="Add a team member" description="You can give them a login on the next screen." />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<FormSkeleton />}>
         <NewMember />
       </Suspense>
     </>

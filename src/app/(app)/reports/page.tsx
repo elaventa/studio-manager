@@ -6,6 +6,7 @@ import { formatDate, zonedLocalToIso } from "@/lib/dates";
 import { todayIn } from "@/lib/forms/validate";
 import { PERIODS, daysBetween, nextDay, periodRange, rupees, type PeriodKey } from "@/lib/periods";
 import { Alert, Card, PageHeader } from "@/components/ui";
+import { ReportsSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Reports · Studio Manager" };
 
@@ -16,7 +17,7 @@ export default function ReportsPage({ searchParams }: PageProps<"/reports">) {
   return (
     <>
       <PageHeader title="Reports" description="Visits and takings by day, studio and artist." />
-      <Suspense fallback={<p className="text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ReportsSkeleton />}>
         <Reports searchParams={searchParams} />
       </Suspense>
     </>

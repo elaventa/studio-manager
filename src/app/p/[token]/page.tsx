@@ -9,6 +9,7 @@ import {
   type MessageLanguage,
 } from "@/lib/follow-ups/messages";
 import { loadPass, logPassView } from "@/lib/pass-data";
+import { PublicPageSkeleton } from "@/components/skeletons";
 
 // The client Pass: the client's own record, opened from the link in their
 // aftercare WhatsApp message. No login; the signed token is the key.
@@ -26,7 +27,7 @@ export default function PassPage({
   return (
     <main className="min-h-screen bg-gradient-to-b from-brand-100 via-[#f6f5fb] to-[#f6f5fb]">
       <div className="mx-auto max-w-xl px-4 py-6 sm:py-10">
-        <Suspense fallback={<p className="text-zinc-500">Loading…</p>}>
+        <Suspense fallback={<PublicPageSkeleton />}>
           <Pass params={params} searchParams={searchParams} />
         </Suspense>
       </div>

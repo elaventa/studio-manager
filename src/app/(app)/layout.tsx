@@ -12,7 +12,17 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2.5">
-          <Suspense fallback={<span className="flex items-center gap-2.5 text-lg font-bold"><Logo />Studio Manager</span>}>
+          <Suspense
+            fallback={
+              <span className="flex items-center gap-2.5" aria-hidden>
+                <Logo />
+                <span className="space-y-1.5">
+                  <span className="skeleton block h-5 w-36 rounded-md" />
+                  <span className="skeleton block h-4 w-24 rounded-md" />
+                </span>
+              </span>
+            }
+          >
             <BusinessName />
           </Suspense>
           <Suspense fallback={<TopNavLinks path="" />}>

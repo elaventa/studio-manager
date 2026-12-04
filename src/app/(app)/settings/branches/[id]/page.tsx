@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui";
 import { BranchForm } from "../branch-form";
 import { updateBranch } from "../actions";
+import { FormSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Edit branch · Studio Manager" };
 
@@ -12,7 +13,7 @@ export default function EditBranchPage({ params }: PageProps<"/settings/branches
   return (
     <>
       <PageHeader title="Edit branch" />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<FormSkeleton />}>
         <EditBranch params={params} />
       </Suspense>
     </>

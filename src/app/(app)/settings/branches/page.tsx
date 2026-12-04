@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Alert, Badge, Card, LinkButton, PageHeader } from "@/components/ui";
 import { summarizeHours } from "@/lib/opening-hours";
 import type { OpeningHours } from "@/lib/validation";
+import { ListSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Branches · Studio Manager" };
 
@@ -16,7 +17,7 @@ export default function BranchesPage({ searchParams }: PageProps<"/settings/bran
         description="Each studio, with its hours and its own Google review link."
         action={<LinkButton href="/settings/branches/new">Add branch</LinkButton>}
       />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ListSkeleton rows={3} />}>
         <BranchList searchParams={searchParams} />
       </Suspense>
     </>

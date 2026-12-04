@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Alert, Card, PageHeader, buttonClass } from "@/components/ui";
 import { revokeLink } from "../../actions";
 import { WaitForSubmit } from "./wait";
+import { ListSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "QR code · Studio Manager" };
 
@@ -17,7 +18,7 @@ export default function LinkPage({ params }: PageProps<"/check-in/links/[id]">) 
         title="Scan to fill in the form"
         action={<Link href="/check-in" className="text-base underline">Back to check-in</Link>}
       />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ListSkeleton rows={2} />}>
         <LinkDetail params={params} />
       </Suspense>
     </>

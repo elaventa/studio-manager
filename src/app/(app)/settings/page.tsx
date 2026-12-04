@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { canManageSetup, getMember } from "@/lib/auth";
 import { Icon, type IconName } from "@/components/icons";
 import { PageHeader } from "@/components/ui";
+import { ListSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Settings · Studio Manager" };
 
@@ -17,7 +18,7 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
-      <Suspense fallback={<p className="text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ListSkeleton rows={4} />}>
         <SettingsList />
       </Suspense>
     </>

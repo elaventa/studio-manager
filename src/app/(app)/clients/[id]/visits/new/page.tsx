@@ -8,12 +8,13 @@ import { PageHeader } from "@/components/ui";
 import { saveVisit } from "../../../actions";
 import { VisitForm } from "../visit-form";
 import { visitChoices } from "../load";
+import { FormSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Add visit · Studio Manager" };
 
 export default function NewVisitPage({ params }: PageProps<"/clients/[id]/visits/new">) {
   return (
-    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<FormSkeleton fields={8} />}>
       <NewVisit params={params} />
     </Suspense>
   );

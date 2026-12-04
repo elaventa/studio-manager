@@ -7,12 +7,13 @@ import { formatDateTime } from "@/lib/dates";
 import { fieldTitle, readableAnswers } from "@/lib/forms/answers";
 import { Alert, Card, PageHeader } from "@/components/ui";
 import type { ConsentRecord, FormTemplateV1 } from "@/lib/form-template.types";
+import { DetailSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Signed form · Studio Manager" };
 
 export default function SubmissionPage({ params }: PageProps<"/clients/[id]/forms/[submissionId]">) {
   return (
-    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<DetailSkeleton />}>
       <Submission params={params} />
     </Suspense>
   );

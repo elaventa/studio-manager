@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Alert, Badge, Card, PageHeader, buttonClass } from "@/components/ui";
 import { addStarterForm } from "./actions";
+import { ListSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Forms · Studio Manager" };
 
@@ -14,7 +15,7 @@ export default function FormsPage() {
         title="Consent forms"
         description="The forms clients fill in on the tablet or by QR code. Every change is saved as a new version, so signed forms keep their exact wording."
       />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ListSkeleton rows={2} />}>
         <FormList />
       </Suspense>
     </>

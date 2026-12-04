@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { IntakeForm } from "@/components/intake/intake-form";
 import { loadIntakeForm } from "@/lib/forms/intake";
 import { todayIn } from "@/lib/forms/validate";
+import { PublicPageSkeleton } from "@/components/skeletons";
 
 // The public consent form, opened on the studio tablet (kiosk link) or on
 // the client's phone (QR link). No login: the link token is the key, and
@@ -16,7 +17,7 @@ export default function IntakePage({ params }: PageProps<"/f/[token]">) {
   return (
     <main className="min-h-screen bg-gradient-to-b from-brand-100 via-[#f6f5fb] to-[#f6f5fb]">
       <div className="mx-auto max-w-2xl px-4 py-6 sm:py-10">
-        <Suspense fallback={<p className="text-zinc-500">Loading the form…</p>}>
+        <Suspense fallback={<PublicPageSkeleton />}>
           <IntakeLoader params={params} />
         </Suspense>
       </div>

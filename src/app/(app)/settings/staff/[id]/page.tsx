@@ -6,6 +6,7 @@ import { Alert, PageHeader } from "@/components/ui";
 import { MemberForm } from "../member-form";
 import { InviteForm } from "../invite-form";
 import { inviteMember, updateMember } from "../actions";
+import { FormSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Edit person · Studio Manager" };
 
@@ -13,7 +14,7 @@ export default function EditMemberPage({ params, searchParams }: PageProps<"/set
   return (
     <>
       <PageHeader title="Edit team member" />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<FormSkeleton />}>
         <EditMember params={params} searchParams={searchParams} />
       </Suspense>
     </>

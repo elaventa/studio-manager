@@ -4,6 +4,7 @@ import { getMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/dates";
 import { Alert, Badge, Card, LinkButton, PageHeader } from "@/components/ui";
+import { ListSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Clients · Studio Manager" };
 
@@ -15,7 +16,7 @@ export default function ClientsPage({ searchParams }: PageProps<"/clients">) {
         description="Find a client by name or phone number."
         action={<LinkButton href="/clients/new" variant="secondary">Add client</LinkButton>}
       />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ListSkeleton search rows={8} />}>
         <ClientList searchParams={searchParams} />
       </Suspense>
     </>

@@ -6,13 +6,14 @@ import { formatDate, zonedLocalToIso } from "@/lib/dates";
 import { todayIn } from "@/lib/forms/validate";
 import { Icon, type IconName } from "@/components/icons";
 import { Alert, Card } from "@/components/ui";
+import { HomeSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Home · Studio Manager" };
 
 // Home: the three daily jobs as big buttons, with today's numbers on them.
 export default function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   return (
-    <Suspense fallback={<p className="text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<HomeSkeleton />}>
       <Dashboard searchParams={searchParams} />
     </Suspense>
   );

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { canManageSetup, getMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Alert, Badge, Card, LinkButton, PageHeader } from "@/components/ui";
+import { ListSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Staff · Studio Manager" };
 
@@ -14,7 +15,7 @@ export default function StaffPage({ searchParams }: PageProps<"/settings/staff">
         description="Everyone who works at your studios. Only people who use the app need a login."
         action={<LinkButton href="/settings/staff/new">Add person</LinkButton>}
       />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ListSkeleton rows={5} />}>
         <StaffList searchParams={searchParams} />
       </Suspense>
     </>

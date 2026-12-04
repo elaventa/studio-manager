@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Alert, Badge, Card, PageHeader } from "@/components/ui";
 import { StartForm } from "./start-form";
 import { revokeLink } from "./actions";
+import { ChoicesSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "New client · Studio Manager" };
 
@@ -12,7 +13,7 @@ export default function CheckInPage({ searchParams }: PageProps<"/check-in">) {
   return (
     <>
       <PageHeader title="New client" description="Start the consent form. The client fills it in themselves." />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<ChoicesSkeleton />}>
         <CheckIn searchParams={searchParams} />
       </Suspense>
     </>

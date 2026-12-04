@@ -6,12 +6,13 @@ import { createClient } from "@/lib/supabase/server";
 import { Alert, PageHeader } from "@/components/ui";
 import { eraseClientData } from "../../actions";
 import { EraseForm } from "./erase-form";
+import { FormSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Erase client data · Studio Manager" };
 
 export default function ErasePage({ params }: PageProps<"/clients/[id]/erase">) {
   return (
-    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<FormSkeleton fields={2} />}>
       <Erase params={params} />
     </Suspense>
   );

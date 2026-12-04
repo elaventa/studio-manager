@@ -1,3 +1,5 @@
+import { DetailSkeleton } from "@/components/skeletons";
+
 export default function Loading() {
-  return <p className="text-base text-zinc-500">Loading…</p>;
+  return <DetailSkeleton />;
 }

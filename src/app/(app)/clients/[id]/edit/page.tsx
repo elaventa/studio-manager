@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui";
 import { ClientForm } from "../../client-form";
 import { updateClientDetails } from "../../actions";
+import { FormSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Edit client · Studio Manager" };
 
@@ -12,7 +13,7 @@ export default function EditClientPage({ params }: PageProps<"/clients/[id]/edit
   return (
     <>
       <PageHeader title="Edit client" />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<FormSkeleton />}>
         <Edit params={params} />
       </Suspense>
     </>

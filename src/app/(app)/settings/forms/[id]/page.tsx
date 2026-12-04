@@ -8,12 +8,13 @@ import { todayIn } from "@/lib/forms/validate";
 import type { FormTemplateV1 } from "@/lib/form-template.types";
 import { setArchived } from "../actions";
 import { FormEditor } from "./editor";
+import { DetailSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Form · Studio Manager" };
 
 export default function FormPage({ params, searchParams }: PageProps<"/settings/forms/[id]">) {
   return (
-    <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+    <Suspense fallback={<DetailSkeleton />}>
       <FormDetail params={params} searchParams={searchParams} />
     </Suspense>
   );

@@ -8,6 +8,7 @@ import { passUrl } from "@/lib/pass";
 import { fillMessage, firstName, templatesFor, whatsappLink, type MessageLanguage } from "@/lib/follow-ups/messages";
 import { Alert, Card, PageHeader } from "@/components/ui";
 import { FollowUpCard, OptedOutNotice, DoneList, type FollowUpItem } from "./follow-up-card";
+import { MessagesSkeleton } from "@/components/skeletons";
 
 export const metadata = { title: "Messages · Studio Manager" };
 
@@ -18,7 +19,7 @@ export default function FollowUpsPage({ searchParams }: PageProps<"/follow-ups">
         title="Messages to send"
         description="1. Tap the green WhatsApp button.  2. Press send in WhatsApp.  3. Come back and tap Done."
       />
-      <Suspense fallback={<p className="text-base text-zinc-500">Loading…</p>}>
+      <Suspense fallback={<MessagesSkeleton />}>
         <FollowUps searchParams={searchParams} />
       </Suspense>
     </>
