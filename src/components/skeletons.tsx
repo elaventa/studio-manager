@@ -65,7 +65,7 @@ export function ListSkeleton({ rows = 5, search = false }: { rows?: number; sear
             <Bone className="h-12 w-24 rounded-xl" />
           </div>
         )}
-        <CardBox className="space-y-1 p-0">
+        <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white">
           {Array.from({ length: rows }, (_, i) => (
             <div key={i} className="flex items-center justify-between gap-4 border-b border-zinc-100 px-5 py-4 last:border-0">
               <div className="flex items-center gap-3">
@@ -78,7 +78,7 @@ export function ListSkeleton({ rows = 5, search = false }: { rows?: number; sear
               <Bone className="hidden h-5 w-32 sm:block" />
             </div>
           ))}
-        </CardBox>
+        </div>
       </div>
     </Frame>
   );
