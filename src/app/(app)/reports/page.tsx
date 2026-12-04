@@ -104,7 +104,7 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Big label="Takings" value={rupees(total.amount)} note="finished visits" />
+        <Big label="Takings" value={rupees(total.amount)} note="finished visits" wide />
         <Big label="Visits" value={total.visits} note={`${total.completed} finished`} />
         <Big label="New clients" value={newClients.count ?? 0} />
         <Big label="Consent forms" value={forms.count ?? 0} />
@@ -141,11 +141,11 @@ async function Reports({ searchParams }: { searchParams: PageProps<"/reports">["
   );
 }
 
-function Big({ label, value, note }: { label: string; value: string | number; note?: string }) {
+function Big({ label, value, note, wide }: { label: string; value: string | number; note?: string; wide?: boolean }) {
   return (
-    <Card className="p-4">
+    <Card className={`min-w-0 p-4 ${wide ? "col-span-2 sm:col-span-1" : ""}`}>
       <p className="text-base text-zinc-600">{label}</p>
-      <p className="text-3xl font-bold">{value}</p>
+      <p className="text-2xl font-bold tabular-nums [overflow-wrap:anywhere] sm:text-3xl">{value}</p>
       {note && <p className="text-sm text-zinc-500">{note}</p>}
     </Card>
   );
