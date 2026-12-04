@@ -198,6 +198,10 @@ supabase/migrations/          the schema
 - Every view of the Pass and of each photo is written to the access log.
 - Erasing the client ends the Pass immediately.
 
+## Demo data
+
+`node scripts/seed-demo.mjs` creates a made-up business, **Sunset Ink Studio (Demo)**: 3 studios, 4 artists, about 50 clients, two months of visits with signed consent forms, and WhatsApp follow-ups (past ones sent, today's waiting). It writes an owner login and a front-desk staff login to `demo-login.local.txt` (git-ignored). Phone numbers are fake on purpose (+91 1…, and the UK 07700 900xxx range kept for films), so WhatsApp buttons reach nobody. To recreate it, delete the demo first with the SQL at the top of the script.
+
 ## Known gaps (deliberate, for later slices)
 
 - Logo upload, a business settings page (name, privacy contact), and a business switcher for someone in two businesses.
