@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalizePhone } from "@/lib/phone";
 
 export type FormState = {
   error?: string;
@@ -24,19 +25,7 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => v ?? null);
 
-/**
- * Indian numbers to E.164 (+91XXXXXXXXXX). Numbers that already start with +
- * are kept, so tourists' foreign numbers work too.
- */
-export function normalizePhone(input: string): string | null {
-  const raw = input.replace(/[\s\-().]/g, "");
-  if (raw === "") return null;
-  if (/^\+\d{8,15}$/.test(raw)) return raw;
-  if (/^0?[6-9]\d{9}$/.test(raw)) return "+91" + raw.slice(-10);
-  if (/^91[6-9]\d{9}$/.test(raw)) return "+" + raw;
-  if (/^00\d{8,15}$/.test(raw)) return "+" + raw.slice(2);
-  return "invalid";
-}
+export { normalizePhone };
 
 const phone = z
   .string()

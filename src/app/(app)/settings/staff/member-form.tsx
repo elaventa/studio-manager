@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Alert, Card, Checkbox, Field, Select } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
-import type { Branch, Member, Role } from "@/lib/database.types";
+import type { Branch, Member, Role } from "@/lib/types";
 import { ROLES, type FormState } from "@/lib/validation";
 
 export function MemberForm({

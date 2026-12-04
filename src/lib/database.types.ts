@@ -1,8 +1,9 @@
 // HAND-WRITTEN STAND-IN for the generated Supabase types.
-// It covers only the tables this scaffold uses. Once your project is linked,
-// replace this whole file with the real thing:
-//   npx supabase@latest gen types typescript --linked > src/lib/database.types.ts
-// The generated file has the same shape, so no other code needs to change.
+// It covers only the tables and functions the app uses so far. Once your
+// project is linked, replace this whole file with the real thing:
+//   npx supabase@latest gen types typescript --linked | Out-File -Encoding utf8 src\lib\database.types.ts
+// Short names (Branch, Member, Role, ...) live in src/lib/types.ts, so they
+// survive regenerating this file.
 
 export type Json =
   | string
@@ -126,6 +127,151 @@ export type Database = {
           },
         ];
       };
+      clients: {
+        Row: {
+          id: string;
+          business_id: string;
+          full_name: string;
+          phone: string | null;
+          email: string | null;
+          date_of_birth: string | null;
+          gender: string | null;
+          custom: Json;
+          notes: string | null;
+          whatsapp_opt_in: boolean;
+          whatsapp_opt_in_at: string | null;
+          first_branch_id: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          business_id: string;
+          full_name: string;
+          phone?: string | null;
+          email?: string | null;
+          date_of_birth?: string | null;
+          gender?: string | null;
+          custom?: Json;
+          notes?: string | null;
+          whatsapp_opt_in?: boolean;
+          whatsapp_opt_in_at?: string | null;
+          first_branch_id?: string | null;
+        };
+        Update: {
+          full_name?: string;
+          phone?: string | null;
+          email?: string | null;
+          date_of_birth?: string | null;
+          gender?: string | null;
+          custom?: Json;
+          notes?: string | null;
+          whatsapp_opt_in?: boolean;
+          whatsapp_opt_in_at?: string | null;
+        };
+        Relationships: [];
+      };
+      form_templates: {
+        Row: {
+          id: string;
+          business_id: string;
+          name: string;
+          kind: "consent" | "intake" | "aftercare" | "feedback" | "other";
+          service_types: string[] | null;
+          current_version_id: string | null;
+          archived: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          business_id: string;
+          name: string;
+          kind?: "consent" | "intake" | "aftercare" | "feedback" | "other";
+          service_types?: string[] | null;
+          current_version_id?: string | null;
+          archived?: boolean;
+        };
+        Update: {
+          name?: string;
+          kind?: "consent" | "intake" | "aftercare" | "feedback" | "other";
+          service_types?: string[] | null;
+          current_version_id?: string | null;
+          archived?: boolean;
+        };
+        Relationships: [];
+      };
+      form_template_versions: {
+        Row: {
+          id: string;
+          business_id: string;
+          template_id: string;
+          version: number;
+          schema: Json;
+          published_at: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          business_id: string;
+          template_id: string;
+          version: number;
+          schema: Json;
+          published_at?: string | null;
+          created_by?: string | null;
+        };
+        Update: {
+          schema?: Json;
+          published_at?: string | null;
+        };
+        Relationships: [];
+      };
+      intake_links: {
+        Row: {
+          id: string;
+          business_id: string;
+          branch_id: string;
+          template_id: string;
+          token: string;
+          mode: "kiosk" | "single_use";
+          expires_at: string;
+          used_at: string | null;
+          revoked_at: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          business_id: string;
+          branch_id: string;
+          template_id: string;
+          mode?: "kiosk" | "single_use";
+          expires_at?: string;
+          created_by?: string | null;
+        };
+        Update: {
+          revoked_at?: string | null;
+        };
+        Relationships: [];
+      };
+      form_submissions: {
+        // Only these columns are granted to signed-in users. "answers" is
+        // read through rpc("open_submission"), which logs the access.
+        Row: {
+          id: string;
+          business_id: string;
+          branch_id: string | null;
+          client_id: string;
+          visit_id: string | null;
+          template_version_id: string;
+          answers: Json;
+          consent: Json;
+          submitted_via: "kiosk" | "qr" | "staff";
+          submitted_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
@@ -133,15 +279,24 @@ export type Database = {
         Args: { p_name: string; p_vertical?: string; p_owner_name?: string };
         Returns: string;
       };
+      get_intake_form: {
+        Args: { p_token: string };
+        Returns: Json;
+      };
+      submit_intake: {
+        Args: {
+          p_token: string;
+          p_template_version_id: string;
+          p_client: Json;
+          p_visit: Json;
+          p_answers: Json;
+          p_consent: Json;
+          p_files?: Json;
+        };
+        Returns: string;
+      };
     };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
 };
-
-export type Tables<T extends keyof Database["public"]["Tables"]> =
-  Database["public"]["Tables"][T]["Row"];
-export type Business = Tables<"businesses">;
-export type Branch = Tables<"branches">;
-export type Member = Tables<"members">;
-export type { Vertical, Plan, Role };

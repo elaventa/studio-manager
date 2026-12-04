@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Alert, Card, Checkbox, Field } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { OpeningHoursEditor } from "@/components/opening-hours-editor";
-import type { Branch } from "@/lib/database.types";
+import type { Branch } from "@/lib/types";
 import type { FormState, OpeningHours } from "@/lib/validation";
 
 export function BranchForm({

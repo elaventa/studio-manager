@@ -22,10 +22,11 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
   const params = await searchParams;
   const supabase = await createClient();
 
-  const [branches, staff, artists] = await Promise.all([
+  const [branches, staff, artists, forms] = await Promise.all([
     supabase.from("branches").select("id", { count: "exact", head: true }).eq("active", true),
     supabase.from("members").select("id", { count: "exact", head: true }).eq("active", true),
     supabase.from("members").select("id", { count: "exact", head: true }).eq("active", true).eq("is_artist", true),
+    supabase.from("form_templates").select("id", { count: "exact", head: true }).eq("archived", false).not("current_version_id", "is", null),
   ]);
 
   const b = member.business;
@@ -33,6 +34,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
     { done: (branches.count ?? 0) > 0, label: "Add your branches", href: "/settings/branches" },
     { done: (artists.count ?? 0) > 0, label: "Add your artists", href: "/settings/staff" },
     { done: (staff.count ?? 0) > 1, label: "Invite staff who need to sign in", href: "/settings/staff" },
+    { done: (forms.count ?? 0) > 0, label: "Add your consent form", href: "/settings/forms" },
   ];
 
   return (
@@ -64,8 +66,11 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/dashboard
 
       <Card>
         <h2 className="mb-2 font-semibold">Coming next</h2>
+        <p className="mb-2 text-sm text-zinc-600">
+          Consent forms are ready: open <Link href="/check-in" className="underline">Check-in</Link> to start one on a tablet or by QR code.
+        </p>
         <p className="text-sm text-zinc-600">
-          Consent forms by QR code, client records, the daily follow-up list and the owner view by branch and artist.
+          Client records with visit history and photos, the daily follow-up list and the owner view by branch and artist.
         </p>
       </Card>
     </div>

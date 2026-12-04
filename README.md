@@ -153,12 +153,43 @@ supabase/migrations/          the schema
 - `SUPABASE_SECRET_KEY` is only used through `src/lib/supabase/admin.ts`, and only after a normal RLS query has shown the user is allowed.
 - Next 16 has **Cache Components** on. Anything that reads the signed-in user sits inside `<Suspense>` (every page here shows the pattern). Don't put tenant data in a `"use cache"` function: a mistake there could show one studio's data to another.
 
+## Consent forms (tablet and QR)
+
+**One-time setup**
+
+1. Supabase > **SQL Editor** > paste `supabase/migrations/20261204120000_intake_submit_v2.sql` > **Run**. (Or `npx supabase@latest db push` if you linked the CLI.)
+2. Generate the real types, so the code checks against your actual database:
+
+   ```powershell
+   npx supabase@latest gen types typescript --linked | Out-File -Encoding utf8 src\lib\database.types.ts
+   npm run typecheck
+   ```
+
+**Try it**
+
+1. **Forms** > *Add the tattoo consent form*. You'll see a live preview. *Edit wording and questions* lets you change the JSON and publish a new version (old signed forms keep their wording).
+2. **Check-in** > pick the branch and form:
+   - *Open on this tablet*: the form opens full screen. After each client it clears itself (60 seconds, or *Start the next client*). The link works all day.
+   - *Show a QR code*: the client scans it and fills it in on their own phone. Works once, for 24 hours. There's also a *Send on WhatsApp* button.
+3. Submitting creates (or finds, by phone number) the client, opens a *checked in* visit, saves the signed answers, and links the signature and photos. It shows under *Recent forms* on Check-in.
+
+**Testing the QR code on your phone.** `localhost` only works on the PC. Put the phone on the same Wi-Fi, set `NEXT_PUBLIC_SITE_URL=http://<your PC's IP>:3000` in `.env.local` (find the IP with `ipconfig`), add `allowedDevOrigins: ["<your PC's IP>"]` to `next.config.ts`, and restart `npm run dev`. Camera capture needs HTTPS on most phones, so photo upload may only offer the gallery until the app is deployed.
+
+**How it's protected**
+
+- The form page and its two API routes need no login: the 48-character link token is the key. They use the secret key only after checking the token, and every answer is validated again on the server against the published template.
+- Photos and signatures go straight from the browser to the private `client-files` bucket through one-time signed upload URLs, into a folder for that link. The submit route and `submit_intake()` both refuse files from any other folder.
+- The consent record stores the notice version, language, time, which consents were ticked or declined, the guardian's name for under-18s, the browser and a keyed hash of the IP address (not the IP itself). A full Aadhaar number is never stored, even if a form asks for it.
+- The form's address is kept out of Referer headers, search engines and caches.
+
+**Not yet:** staff-only questions (artist, session date) are hidden on the client's form; staff will fill them on the visit, in the client records step. Uploads from abandoned forms stay in the bucket until a clean-up job is added. There is no rate limiting on the public routes yet (add it before going public).
+
 ## Known gaps (deliberate, for later slices)
 
 - Logo upload, a business settings page (name, privacy contact), and a business switcher for someone in two businesses.
 - Inviting an email that already has an account shows a message instead of linking it.
 - Onboarding isn't one transaction: if adding the first branch fails, you're sent to "Add branch" to finish.
-- Not yet: consent forms and QR intake, clients, follow-up list, owner view, Razorpay.
+- Not yet: client records, follow-up list, owner view, Razorpay.
 
 ## Deploying (later)
 

@@ -1,9 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Paths anyone can open without signing in.
-// Later: add "/f" for the public QR intake form.
-const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/auth"];
+// Paths anyone can open without signing in. "/f" is the public consent
+// form (tablet or QR) and "/api/intake" its upload and submit routes; they
+// are protected by the link token instead of a login.
+const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/auth", "/f", "/api/intake"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

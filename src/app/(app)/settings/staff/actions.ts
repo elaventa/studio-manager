@@ -5,7 +5,7 @@ import { requireRole, type CurrentMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fieldErrors, inviteSchema, memberSchema, type FormState } from "@/lib/validation";
-import type { Role } from "@/lib/database.types";
+import type { Role } from "@/lib/types";
 
 // The database already blocks managers from touching owners and managers
 // (RLS on members). These checks give a clear message instead of an error.

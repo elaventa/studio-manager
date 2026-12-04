@@ -12,7 +12,9 @@ export type MapsTo =
   | "client.full_name" | "client.phone" | "client.email" | "client.date_of_birth"
   | "client.gender" | "client.whatsapp_opt_in"
   | `client.custom.${string}`
-  | "visit.artist_id" | "visit.service_type" | "visit.description" | "visit.amount";
+  | "visit.artist_id" | "visit.service_type" | "visit.description" | "visit.amount"
+  /** Saved in form_submissions.consent.guardian (DPDP: who consented for a minor). */
+  | "consent.guardian_name" | "consent.guardian_relation";
 
 /** Show a field or section only when another answer matches. */
 export type ShowIf =

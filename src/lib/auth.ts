@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import type { Business, Member, Role } from "@/lib/database.types";
+import type { Business, Member, Role } from "@/lib/types";
 
 // Data access layer: every page and action gets the user and business from
 // here, never from a form field or the URL. RLS checks again in the database.

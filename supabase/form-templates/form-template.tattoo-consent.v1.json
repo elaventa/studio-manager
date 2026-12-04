@@ -43,8 +43,10 @@
       "fields": [
         { "id": "guardian_info", "type": "paragraph",
           "text": { "en": "Clients under 18 need a parent or guardian present, with their own ID." } },
-        { "id": "guardian_name", "type": "text", "label": { "en": "Guardian's full name" }, "required": true },
+        { "id": "guardian_name", "type": "text", "label": { "en": "Guardian's full name" }, "required": true,
+          "maps_to": "consent.guardian_name" },
         { "id": "guardian_relation", "type": "single_choice", "label": { "en": "Relationship" }, "required": true,
+          "maps_to": "consent.guardian_relation",
           "options": [
             { "value": "parent", "label": { "en": "Parent" } },
             { "value": "legal_guardian", "label": { "en": "Legal guardian" } }
